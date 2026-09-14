@@ -1,0 +1,922 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>비즈니스 성공사례 | 한국자기이해교육원 KSUI</title>
+
+    <link rel="stylesheet" as="style" crossorigin=""
+        href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+
+    <!-- Swiper CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Swiper JS & GSAP & ScrollTrigger -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Tailwind Config -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        navy: { DEFAULT: '#1E3A8A', light: '#2563EB', dark: '#0F172A' },
+                        teal: { DEFAULT: '#0F766E', light: '#14B8A6' },
+                        slatebg: '#F8FAFC',
+                    },
+                    fontFamily: {
+                        sans: ['Pretendard', 'sans-serif'],
+                    },
+                    animation: {
+                        'slide-up-fade': 'slideUpFade 1s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+                        'subtle-scale': 'subtleScale 15s ease-out forwards',
+                    },
+                    keyframes: {
+                        slideUpFade: {
+                            '0%': { opacity: '0', transform: 'translateY(40px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        },
+                        subtleScale: {
+                            '0%': { transform: 'scale(1)' },
+                            '100%': { transform: 'scale(1.1)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- 히어로 요소별 개별 커스텀 애니메이션 스타일 -->
+    <style>
+        @keyframes heroTitleUp {
+            0% { opacity: 0; transform: translateY(40px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes heroSubUp {
+            0% { opacity: 0; transform: translateY(30px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes heroCardUp {
+            0% { opacity: 0; transform: translateY(35px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        /* 1. H1 메인 타이틀: 천천히 올라오는 딥 타이틀 효과 강조 */
+        .hero-anim-h1 {
+            opacity: 0;
+            animation: heroTitleUp 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards 0.2s;
+        }
+
+        /* 2. 서브 설명글: H1 이후 순차 상승 */
+        .hero-anim-subtitle {
+            opacity: 0;
+            animation: heroSubUp 1.0s cubic-bezier(0.16, 1, 0.3, 1) forwards 0.5s;
+        }
+
+        /* 3. 하단 4대 성과 지표 카드: 순차 상승 */
+        .hero-metric-card-1 {
+            opacity: 0;
+            animation: heroCardUp 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards 0.75s;
+        }
+        .hero-metric-card-2 {
+            opacity: 0;
+            animation: heroCardUp 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards 0.88s;
+        }
+        .hero-metric-card-3 {
+            opacity: 0;
+            animation: heroCardUp 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards 1.01s;
+        }
+        .hero-metric-card-4 {
+            opacity: 0;
+            animation: heroCardUp 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards 1.14s;
+        }
+
+        .hero-metric-num {
+            transition: transform 0.3s ease, color 0.3s ease;
+        }
+        .hero-metric-card:hover .hero-metric-num {
+            transform: translateY(-2px) scale(1.04);
+        }
+    </style>
+
+    <!-- 외부 분리 CSS 파일 연결 -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- 외부 분리 JavaScript 파일 연결 (defer) -->
+    <script src="script.js" defer></script>
+</head>
+
+<body class="bg-slatebg text-slate-900 font-sans antialiased overflow-x-hidden selection:bg-teal selection:text-white">
+
+    <!-- 상단 네비게이션바 -->
+    <nav class="fixed w-full z-50 top-0 transition-all duration-300 bg-transparent" id="navbar">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center relative z-50" id="nav-container">
+
+            <div class="flex items-center gap-3 cursor-pointer" onclick="location.href='index.html'">
+                <img src="images/logo_w.png" alt="한국자기이해교육원 로고" class="h-8 object-contain" id="nav-logo-box">
+                <span class="text-white font-semibold tracking-tight text-lg drop-shadow-md transition-colors" id="nav-brand">한국자기이해교육원</span>
+            </div>
+
+            <!-- PC 버전 메뉴 구역 -->
+            <div class="hidden md:flex gap-8 items-center">
+                <a href="Menu_1.html" class="nav-link text-white/90 hover:text-white text-sm font-medium transition-colors drop-shadow-sm">기관소개</a>
+                <a href="Menu_2.html" class="nav-link text-white/90 hover:text-white text-sm font-medium transition-colors drop-shadow-sm">비즈니스</a>
+                <a href="Menu_4.html" class="nav-link text-white font-bold text-sm transition-colors border-b-2 border-white pb-0.5">성공사례</a>
+                <button
+                    class="modal-trigger bg-teal text-white px-5 py-2 rounded-md text-sm font-medium hover:bg-teal-600 transition-colors shadow-sm cursor-pointer"
+                    data-target="modal-contact">문의하기</button>
+            </div>
+
+            <!-- 모바일 햄버거 메뉴 버튼 -->
+            <button class="block md:hidden text-white focus:outline-none transition-colors" id="mobile-menu-btn">
+                <i data-lucide="menu" class="w-6 h-6"></i>
+            </button>
+        </div>
+
+        <!-- 모바일 드로어 영역 -->
+        <div id="mobile-drawer"
+            class="absolute top-full left-0 w-full bg-transparent overflow-hidden transition-all duration-300 ease-in-out flex flex-col md:hidden"
+            style="height: 0px; opacity: 0;">
+            <div class="py-6 px-6 flex flex-col gap-5 border-t border-white/10 transition-colors duration-300" id="mobile-drawer-content">
+                <a href="Menu_1.html" class="mobile-link text-white/80 hover:text-white text-base font-medium transition-colors py-1">기관소개</a>
+                <a href="Menu_2.html" class="mobile-link text-white/80 hover:text-white text-base font-medium transition-colors py-1">비즈니스</a>
+                <a href="Menu_4.html" class="mobile-link text-white font-bold text-base transition-colors py-1 border-b-2 border-white w-fit pb-0.5">성공사례</a>
+                <button
+                    class="modal-trigger text-white/80 hover:text-white text-base font-medium transition-colors py-1 text-left w-full cursor-pointer"
+                    data-target="modal-contact" onclick="toggleMobileMenu()">문의하기</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 히어로 섹션 (Visual Case Studies Dark Hero Atmosphere matching Menu_1.html & Menu_2.html) -->
+    <section class="relative w-full pt-36 pb-20 md:pt-44 md:pb-28 overflow-hidden bg-navy flex items-center justify-center">
+        <!-- 배경 이미지 & subtle-scale 모션 & 어두운 시네마틱 오버레이 -->
+        <div class="absolute inset-0 z-0">
+            <img src="images/hero_4.jpg" alt="Business Case Studies Background" class="w-full h-full object-cover object-center animate-subtle-scale opacity-60">
+            <div class="absolute inset-0 bg-black/60 mix-blend-multiply"></div>
+            <div class="absolute inset-0 bg-gradient-to-b from-black/80 via-black/40 to-navy/90"></div>
+            <div class="absolute bottom-0 left-0 right-0 h-24 bg-gradient-to-b from-transparent to-slatebg"></div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-6 relative z-10 w-full">
+            <div class="max-w-3xl mb-12">
+                <!-- H1 타이틀 텍스트 강렬하게 강조 -->
+                <h1 class="hero-anim-h1 text-3xl sm:text-4xl md:text-6xl font-bold tracking-tight leading-tight mb-6 break-keep drop-shadow-xl text-white">
+                    <span class="text-white/90 font-semibold block text-2xl sm:text-3xl md:text-5xl mb-2">실질적 성장을 주도하는</span>
+                    <span>KSUI 비즈니스 </span><span class="text-teal-400 font-extrabold drop-shadow-[0_0_25px_rgba(20,184,166,0.6)]">성공사례</span>
+                </h1>
+                <!-- 서브 설명글 -->
+                <p class="hero-anim-subtitle text-slate-200 text-sm sm:text-base md:text-xl font-normal leading-relaxed break-keep max-w-2xl drop-shadow-md">
+                    B2B 기업 워크숍, B2G 공공·대학 기관 교육, B2C 자격증 전문가 양성까지.<br class="hidden md:block">
+                    검증된 데이터와 압도적인 만족도로 검증된 실제 성공 사례를 확인해보세요.
+                </p>
+            </div>
+
+            <!-- 핵심 성과 지표 (Top Impact Key Metrics Grid) -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 md:gap-6 pt-6 border-t border-white/20">
+                <div class="hero-metric-card hero-metric-card-1 bg-white/10 backdrop-blur-md p-4 sm:p-6 rounded-xl border border-white/15 shadow-lg hover:shadow-2xl hover:border-teal-400/50 hover:bg-white/20 transition-all duration-300 group">
+                    <div class="flex items-center gap-2 text-teal-400 mb-2">
+                        <i data-lucide="building-2" class="w-4 h-4 sm:w-5 sm:h-5"></i>
+                        <span class="text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-slate-200 break-keep">협약 기관 수</span>
+                    </div>
+                    <p class="hero-metric-num text-2xl sm:text-3xl md:text-4xl font-bold text-white font-mono">120<span class="text-teal-400">+</span></p>
+                    <p class="text-[11px] sm:text-xs text-slate-300 mt-1 break-keep">전국 대학교 &amp; 기업 산학협력</p>
+                </div>
+
+                <div class="hero-metric-card hero-metric-card-2 bg-white/10 backdrop-blur-md p-4 sm:p-6 rounded-xl border border-white/15 shadow-lg hover:shadow-2xl hover:border-teal-400/50 hover:bg-white/20 transition-all duration-300 group">
+                    <div class="flex items-center gap-2 text-teal-400 mb-2">
+                        <i data-lucide="award" class="w-4 h-4 sm:w-5 sm:h-5"></i>
+                        <span class="text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-slate-200 break-keep">양성 지도사</span>
+                    </div>
+                    <p class="hero-metric-num text-2xl sm:text-3xl md:text-4xl font-bold text-white font-mono">1,500<span class="text-teal-400">+</span></p>
+                    <p class="text-[11px] sm:text-xs text-slate-300 mt-1 break-keep">정식 등록 전문 자격 배출</p>
+                </div>
+
+                <div class="hero-metric-card hero-metric-card-3 bg-white/10 backdrop-blur-md p-4 sm:p-6 rounded-xl border border-white/15 shadow-lg hover:shadow-2xl hover:border-teal-400/50 hover:bg-white/20 transition-all duration-300 group">
+                    <div class="flex items-center gap-2 text-teal-400 mb-2">
+                        <i data-lucide="smile" class="w-4 h-4 sm:w-5 sm:h-5"></i>
+                        <span class="text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-slate-200 break-keep">최고 만족도</span>
+                    </div>
+                    <p class="hero-metric-num text-2xl sm:text-3xl md:text-4xl font-bold text-white font-mono">96.8<span class="text-teal-400">%</span></p>
+                    <p class="text-[11px] sm:text-xs text-slate-300 mt-1 break-keep">B2B / B2G 참여 기관 평점</p>
+                </div>
+
+                <div class="hero-metric-card hero-metric-card-4 bg-white/10 backdrop-blur-md p-4 sm:p-6 rounded-xl border border-white/15 shadow-lg hover:shadow-2xl hover:border-teal-400/50 hover:bg-white/20 transition-all duration-300 group">
+                    <div class="flex items-center gap-2 text-teal-400 mb-2">
+                        <i data-lucide="users" class="w-4 h-4 sm:w-5 sm:h-5"></i>
+                        <span class="text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-slate-200 break-keep">누적 진단자</span>
+                    </div>
+                    <p class="hero-metric-num text-2xl sm:text-3xl md:text-4xl font-bold text-white font-mono">3.5만<span class="text-teal-400">+</span></p>
+                    <p class="text-[11px] sm:text-xs text-slate-300 mt-1 break-keep">성향 분석 데이터 축적</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 인터랙티브 사례 탐색 섹션 (Filterable Case Cards) -->
+    <section class="py-20 md:py-28 bg-slatebg relative">
+        <div class="max-w-7xl mx-auto px-6">
+
+            <!-- 카테고리 필터 탭 -->
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-6 mb-12 reveal">
+                <div>
+                    <span class="text-teal font-bold text-xs sm:text-sm tracking-widest uppercase block mb-1">CASE STUDY SHOWCASE</span>
+                    <h2 class="text-2xl sm:text-3xl md:text-4xl font-bold text-navy tracking-tight break-keep">주요 비즈니스 성공 사례</h2>
+                </div>
+
+                <div class="flex items-center gap-2 overflow-x-auto no-scrollbar bg-white p-1.5 rounded-xl shadow-sm border border-slate-200/80">
+                    <button class="case-tab active px-4 sm:px-5 py-2.5 rounded-lg text-xs sm:text-sm font-semibold transition-all duration-300 bg-navy text-white shadow-sm whitespace-nowrap shrink-0" data-filter="all">
+                        전체 보기
+                    </button>
+                    <button class="case-tab px-4 sm:px-5 py-2.5 rounded-lg text-xs sm:text-sm font-semibold transition-all duration-300 text-slate-600 hover:text-navy hover:bg-slate-50 whitespace-nowrap shrink-0" data-filter="b2b">
+                        <i data-lucide="building" class="w-4 h-4 inline-block mr-1.5 -mt-0.5"></i> B2B 기업
+                    </button>
+                    <button class="case-tab px-4 sm:px-5 py-2.5 rounded-lg text-xs sm:text-sm font-semibold transition-all duration-300 text-slate-600 hover:text-navy hover:bg-slate-50 whitespace-nowrap shrink-0" data-filter="b2g">
+                        <i data-lucide="landmark" class="w-4 h-4 inline-block mr-1.5 -mt-0.5"></i> B2G 공공·대학
+                    </button>
+                    <button class="case-tab px-4 sm:px-5 py-2.5 rounded-lg text-xs sm:text-sm font-semibold transition-all duration-300 text-slate-600 hover:text-navy hover:bg-slate-50 whitespace-nowrap shrink-0" data-filter="b2c">
+                        <i data-lucide="user-check" class="w-4 h-4 inline-block mr-1.5 -mt-0.5"></i> B2C 자격·개인
+                    </button>
+                </div>
+            </div>
+
+            <!-- 사례 카드 그리드 -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="case-cards-container">
+
+                <!-- 사례 1: B2B 주요 대기업 -->
+                <article class="case-card b2b bg-white rounded-2xl overflow-hidden border border-slate-200/90 shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-1.5 flex flex-col justify-between group">
+                    <div>
+                        <!-- 카드 히어로 이미지 & 뱃지 -->
+                        <div class="relative h-52 overflow-hidden bg-slate-100">
+                            <img src="images/hero_4.jpg" alt="대기업 신입사원 조직적응 워크숍" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent"></div>
+                            <div class="absolute top-4 left-4 flex gap-2">
+                                <span class="px-3 py-1 bg-navy text-white text-xs font-bold rounded-full shadow-md">B2B 기업교육</span>
+                                <span class="px-3 py-1 bg-teal/90 text-white text-xs font-bold rounded-full backdrop-blur-sm">대기업 그룹사</span>
+                            </div>
+                            <div class="absolute bottom-4 left-4 right-4 text-white">
+                                <p class="text-xs text-teal-light font-medium tracking-wide">대기업 신입사원 조기적응 프로그램</p>
+                                <h3 class="text-lg font-bold leading-snug">성향 기반 커뮤니케이션 &amp; 팀 몰입 워크숍</h3>
+                            </div>
+                        </div>
+
+                        <!-- 핵심 인포그래픽 수치 지표 (Metrics Grid) -->
+                        <div class="p-5 sm:p-6">
+                            <div class="grid grid-cols-3 gap-2 bg-slate-50 p-3 sm:p-3.5 rounded-xl border border-slate-100 mb-5 text-center">
+                                <div>
+                                    <span class="block text-[10px] sm:text-[11px] font-medium text-slate-500 break-keep">교육 만족도</span>
+                                    <span class="text-sm sm:text-base font-bold text-navy font-mono">96.5<span class="text-xs">%</span></span>
+                                </div>
+                                <div class="border-x border-slate-200">
+                                    <span class="block text-[10px] sm:text-[11px] font-medium text-slate-500 break-keep">팀 몰입도</span>
+                                    <span class="text-sm sm:text-base font-bold text-teal font-mono">+26<span class="text-xs">%</span></span>
+                                </div>
+                                <div>
+                                    <span class="block text-[10px] sm:text-[11px] font-medium text-slate-500 break-keep">수료 인원</span>
+                                    <span class="text-sm sm:text-base font-bold text-slate-800 font-mono">450<span class="text-xs">명</span></span>
+                                </div>
+                            </div>
+
+                            <p class="text-slate-600 text-xs sm:text-sm leading-relaxed mb-4 line-clamp-2 break-keep">
+                                신입사원 450명을 대상으로 KSUI 성향 검사지를 활용한 개인별 본질 기질 분석 및 팀별 맞춤형 조직 적응 솔루션을 제공하였습니다.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="px-6 pb-6 pt-0 border-t border-slate-100 flex justify-between items-center">
+                        <span class="text-xs text-slate-400 font-medium">검사지 + 강사 파견 세트</span>
+                        <button class="case-modal-open text-teal font-bold text-sm hover:text-navy transition-colors flex items-center gap-1 cursor-pointer" data-case="case-1">
+                            자세히 보기 <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </article>
+
+                <!-- 사례 2: B2G 주요 대학 -->
+                <article class="case-card b2g bg-white rounded-2xl overflow-hidden border border-slate-200/90 shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-1.5 flex flex-col justify-between group">
+                    <div>
+                        <div class="relative h-52 overflow-hidden bg-slate-100">
+                            <img src="images/hero_1.jpg" alt="주요 대학 진로캠프" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent"></div>
+                            <div class="absolute top-4 left-4 flex gap-2">
+                                <span class="px-3 py-1 bg-teal text-white text-xs font-bold rounded-full shadow-md">B2G 공공·대학</span>
+                                <span class="px-3 py-1 bg-navy/80 text-white text-xs font-bold rounded-full backdrop-blur-sm">주요 대학교</span>
+                            </div>
+                            <div class="absolute bottom-4 left-4 right-4 text-white">
+                                <p class="text-xs text-teal-light font-medium tracking-wide">주요 대학 혁신지원사업</p>
+                                <h3 class="text-lg font-bold leading-snug">전교생 자기이해 기반 진로·취업 캠프</h3>
+                            </div>
+                        </div>
+
+                        <div class="p-6">
+                            <div class="grid grid-cols-3 gap-2 bg-slate-50 p-3.5 rounded-xl border border-slate-100 mb-5 text-center">
+                                <div>
+                                    <span class="block text-[11px] font-medium text-slate-500">진로 명확도</span>
+                                    <span class="text-base font-bold text-navy font-mono">92.5<span class="text-xs">%</span></span>
+                                </div>
+                                <div class="border-x border-slate-200">
+                                    <span class="block text-[11px] font-medium text-slate-500">재참여 의사</span>
+                                    <span class="text-base font-bold text-teal font-mono">94.8<span class="text-xs">%</span></span>
+                                </div>
+                                <div>
+                                    <span class="block text-[11px] font-medium text-slate-500">진단 인원</span>
+                                    <span class="text-base font-bold text-slate-800 font-mono">1,200<span class="text-xs">명</span></span>
+                                </div>
+                            </div>
+
+                            <p class="text-slate-600 text-sm leading-relaxed mb-4 line-clamp-2">
+                                재학생 1,200명을 대상으로 디지털 성향 검사 라이선스를 제공하고, 전공별 1:1 진로 코칭 세션을 통해 취업 대비 자기이해도를 극대화했습니다.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="px-6 pb-6 pt-0 border-t border-slate-100 flex justify-between items-center">
+                        <span class="text-xs text-slate-400 font-medium">디지털 라이선스 + 모듈</span>
+                        <button class="case-modal-open text-teal font-bold text-sm hover:text-navy transition-colors flex items-center gap-1 cursor-pointer" data-case="case-2">
+                            자세히 보기 <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </article>
+
+                <!-- 사례 3: B2C 자격증 과정 -->
+                <article class="case-card b2c bg-white rounded-2xl overflow-hidden border border-slate-200/90 shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-1.5 flex flex-col justify-between group">
+                    <div>
+                        <div class="relative h-52 overflow-hidden bg-slate-100">
+                            <img src="images/hero_2.jpg" alt="자기이해지도사 자격과정" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent"></div>
+                            <div class="absolute top-4 left-4 flex gap-2">
+                                <span class="px-3 py-1 bg-indigo-600 text-white text-xs font-bold rounded-full shadow-md">B2C 자격·개인</span>
+                                <span class="px-3 py-1 bg-amber-500 text-white text-xs font-bold rounded-full backdrop-blur-sm">직능원 정식등록</span>
+                            </div>
+                            <div class="absolute bottom-4 left-4 right-4 text-white">
+                                <p class="text-xs text-teal-light font-medium tracking-wide">전문가 양성 마스터 코스</p>
+                                <h3 class="text-lg font-bold leading-snug">자기이해지도사 1급 마스터 과정</h3>
+                            </div>
+                        </div>
+
+                        <div class="p-6">
+                            <div class="grid grid-cols-3 gap-2 bg-slate-50 p-3.5 rounded-xl border border-slate-100 mb-5 text-center">
+                                <div>
+                                    <span class="block text-[11px] font-medium text-slate-500">이수 완료율</span>
+                                    <span class="text-base font-bold text-navy font-mono">93.8<span class="text-xs">%</span></span>
+                                </div>
+                                <div class="border-x border-slate-200">
+                                    <span class="block text-[11px] font-medium text-slate-500">강사 출강율</span>
+                                    <span class="text-base font-bold text-teal font-mono">67.5<span class="text-xs">%</span></span>
+                                </div>
+                                <div>
+                                    <span class="block text-[11px] font-medium text-slate-500">누적 수료</span>
+                                    <span class="text-base font-bold text-slate-800 font-mono">1,500<span class="text-xs">명</span></span>
+                                </div>
+                            </div>
+
+                            <p class="text-slate-600 text-sm leading-relaxed mb-4 line-clamp-2">
+                                민간자격 등록 1급 지도사 커리큘럼을 통해 실무형 강사 1,500여 명을 배출하였으며, 자격 취득 후 출강 기회 및 강사 수익화 파이프라인을 연계하였습니다.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="px-6 pb-6 pt-0 border-t border-slate-100 flex justify-between items-center">
+                        <span class="text-xs text-slate-400 font-medium">자격증 + 강사몰 권한</span>
+                        <button class="case-modal-open text-teal font-bold text-sm hover:text-navy transition-colors flex items-center gap-1 cursor-pointer" data-case="case-3">
+                            자세히 보기 <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </article>
+
+                <!-- 사례 4: B2G 지자체 청년 지원 -->
+                <article class="case-card b2g bg-white rounded-2xl overflow-hidden border border-slate-200/90 shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-1.5 flex flex-col justify-between group">
+                    <div>
+                        <div class="relative h-52 overflow-hidden bg-slate-100">
+                            <img src="images/hero_3.jpg" alt="지자체 청년정체성 프로젝트" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent"></div>
+                            <div class="absolute top-4 left-4 flex gap-2">
+                                <span class="px-3 py-1 bg-teal text-white text-xs font-bold rounded-full shadow-md">B2G 공공·지자체</span>
+                                <span class="px-3 py-1 bg-emerald-600 text-white text-xs font-bold rounded-full backdrop-blur-sm">지자체 사업</span>
+                            </div>
+                            <div class="absolute bottom-4 left-4 right-4 text-white">
+                                <p class="text-xs text-teal-light font-medium tracking-wide">광역 지자체 청년 정책 협약 사업</p>
+                                <h3 class="text-lg font-bold leading-snug">지역 청년 정체성 확립 &amp; 힐링 교구재 프로젝트</h3>
+                            </div>
+                        </div>
+
+                        <div class="p-6">
+                            <div class="grid grid-cols-3 gap-2 bg-slate-50 p-3.5 rounded-xl border border-slate-100 mb-5 text-center">
+                                <div>
+                                    <span class="block text-[11px] font-medium text-slate-500">사업 만족도</span>
+                                    <span class="text-base font-bold text-navy font-mono">95.2<span class="text-xs">%</span></span>
+                                </div>
+                                <div class="border-x border-slate-200">
+                                    <span class="block text-[11px] font-medium text-slate-500">기관 확대</span>
+                                    <span class="text-base font-bold text-teal font-mono">8<span class="text-xs">개소</span></span>
+                                </div>
+                                <div>
+                                    <span class="block text-[11px] font-medium text-slate-500">수혜 청년</span>
+                                    <span class="text-base font-bold text-slate-800 font-mono">1,800<span class="text-xs">명</span></span>
+                                </div>
+                            </div>
+
+                            <p class="text-slate-600 text-sm leading-relaxed mb-4 line-clamp-2">
+                                지자체 청년 센터 8개소에 힐링 교구재 키트와 성향 진단 패키지를 배치하여 지역 청년 정서 지원 사업 평가 우수기관에 선정되었습니다.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="px-6 pb-6 pt-0 border-t border-slate-100 flex justify-between items-center">
+                        <span class="text-xs text-slate-400 font-medium">실물 교구재 + 진단지</span>
+                        <button class="case-modal-open text-teal font-bold text-sm hover:text-navy transition-colors flex items-center gap-1 cursor-pointer" data-case="case-4">
+                            자세히 보기 <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </article>
+
+                <!-- 사례 5: B2B 대기업 코칭 -->
+                <article class="case-card b2b bg-white rounded-2xl overflow-hidden border border-slate-200/90 shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-1.5 flex flex-col justify-between group">
+                    <div>
+                        <div class="relative h-52 overflow-hidden bg-slate-100">
+                            <img src="images/hero_5.png" alt="대기업 리더십 다면 진단" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent"></div>
+                            <div class="absolute top-4 left-4 flex gap-2">
+                                <span class="px-3 py-1 bg-navy text-white text-xs font-bold rounded-full shadow-md">B2B 기업교육</span>
+                                <span class="px-3 py-1 bg-sky-600 text-white text-xs font-bold rounded-full backdrop-blur-sm">임직원 리더십</span>
+                            </div>
+                            <div class="absolute bottom-4 left-4 right-4 text-white">
+                                <p class="text-xs text-teal-light font-medium tracking-wide">주요 대기업 핵심 리더십 심화</p>
+                                <h3 class="text-lg font-bold leading-snug">팀장급 기질 다면 진단 &amp; 그룹 코칭 컨설팅</h3>
+                            </div>
+                        </div>
+
+                        <div class="p-6">
+                            <div class="grid grid-cols-3 gap-2 bg-slate-50 p-3.5 rounded-xl border border-slate-100 mb-5 text-center">
+                                <div>
+                                    <span class="block text-[11px] font-medium text-slate-500">리더십 지수</span>
+                                    <span class="text-base font-bold text-navy font-mono">+24<span class="text-xs">%</span></span>
+                                </div>
+                                <div class="border-x border-slate-200">
+                                    <span class="block text-[11px] font-medium text-slate-500">소통 만족도</span>
+                                    <span class="text-base font-bold text-teal font-mono">93.2<span class="text-xs">%</span></span>
+                                </div>
+                                <div>
+                                    <span class="block text-[11px] font-medium text-slate-500">코칭 인원</span>
+                                    <span class="text-base font-bold text-slate-800 font-mono">280<span class="text-xs">명</span></span>
+                                </div>
+                            </div>
+
+                            <p class="text-slate-600 text-sm leading-relaxed mb-4 line-clamp-2">
+                                조직 내 갈등을 기질 차이 관점에서 분석하고, 리더의 성향에 맞춘 소통 방식을 코칭함으로써 팀 만족도 93.2%를 기록하였습니다.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="px-6 pb-6 pt-0 border-t border-slate-100 flex justify-between items-center">
+                        <span class="text-xs text-slate-400 font-medium">임상 데이터 + 코칭</span>
+                        <button class="case-modal-open text-teal font-bold text-sm hover:text-navy transition-colors flex items-center gap-1 cursor-pointer" data-case="case-5">
+                            자세히 보기 <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </article>
+
+                <!-- 사례 6: B2C 강사 수익화 -->
+                <article class="case-card b2c bg-white rounded-2xl overflow-hidden border border-slate-200/90 shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-1.5 flex flex-col justify-between group">
+                    <div>
+                        <div class="relative h-52 overflow-hidden bg-slate-100">
+                            <img src="images/hero_6.jpg" alt="프리랜서 강사 액셀러레이팅" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent"></div>
+                            <div class="absolute top-4 left-4 flex gap-2">
+                                <span class="px-3 py-1 bg-indigo-600 text-white text-xs font-bold rounded-full shadow-md">B2C 자격·개인</span>
+                                <span class="px-3 py-1 bg-purple-600 text-white text-xs font-bold rounded-full backdrop-blur-sm">강사 수익화</span>
+                            </div>
+                            <div class="absolute bottom-4 left-4 right-4 text-white">
+                                <p class="text-xs text-teal-light font-medium tracking-wide">KSUI 파트너 강사 몰 유통</p>
+                                <h3 class="text-lg font-bold leading-snug">프리랜서 강사 교구재 유통 &amp; 출강 커리어</h3>
+                            </div>
+                        </div>
+
+                        <div class="p-6">
+                            <div class="grid grid-cols-3 gap-2 bg-slate-50 p-3.5 rounded-xl border border-slate-100 mb-5 text-center">
+                                <div>
+                                    <span class="block text-[11px] font-medium text-slate-500">평균 수익</span>
+                                    <span class="text-base font-bold text-navy font-mono">1.6<span class="text-xs">배</span></span>
+                                </div>
+                                <div class="border-x border-slate-200">
+                                    <span class="block text-[11px] font-medium text-slate-500">파트너 평점</span>
+                                    <span class="text-base font-bold text-teal font-mono">96.5<span class="text-xs">%</span></span>
+                                </div>
+                                <div>
+                                    <span class="block text-[11px] font-medium text-slate-500">연계 강의</span>
+                                    <span class="text-base font-bold text-slate-800 font-mono">180<span class="text-xs">건</span></span>
+                                </div>
+                            </div>
+
+                            <p class="text-slate-600 text-sm leading-relaxed mb-4 line-clamp-2">
+                                강사가 교구재 대량 구매 권한과 출강 기회를 동시에 얻을 수 있는 통합 플랫폼을 지원하여 1인 강사의 안정적 수익 생태계를 구축했습니다.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="px-6 pb-6 pt-0 border-t border-slate-100 flex justify-between items-center">
+                        <span class="text-xs text-slate-400 font-medium">강사 전용 대량 공급</span>
+                        <button class="case-modal-open text-teal font-bold text-sm hover:text-navy transition-colors flex items-center gap-1 cursor-pointer" data-case="case-6">
+                            자세히 보기 <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 시각적 성과 비교 인포그래픽 섹션 (Before vs After Visual Comparison) -->
+    <section class="py-20 md:py-28 bg-white border-t border-slate-200/80">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16 reveal">
+                <span class="text-teal font-bold text-xs sm:text-sm tracking-widest uppercase block mb-2">INFOGRAPHIC ANALYSIS</span>
+                <h2 class="text-2xl sm:text-3xl md:text-4xl font-bold text-navy tracking-tight mb-4 break-keep">KSUI 도입 전 vs 도입 후 성과 비교</h2>
+                <p class="text-slate-600 text-sm sm:text-base md:text-lg max-w-2xl mx-auto font-light break-keep">
+                    단순 이론 강의와 일회성 검사를 넘어, 과학적 데이터와 자체 실물 교구재가 만들어내는 결정적 차이입니다.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+                <!-- BEFORE (도입 전) -->
+                <div class="bg-slate-50 p-6 sm:p-8 rounded-2xl border border-slate-200 reveal delay-100">
+                    <div class="flex items-center gap-3 mb-6">
+                        <span class="w-8 h-8 rounded-full bg-slate-300 text-slate-700 font-bold text-sm flex items-center justify-center shrink-0">✕</span>
+                        <h3 class="text-lg sm:text-xl font-bold text-slate-700 break-keep">기존 단순 특강 및 진단 방식</h3>
+                    </div>
+                    <ul class="space-y-4 text-slate-600 text-sm">
+                        <li class="flex items-start gap-3 bg-white p-4 rounded-xl border border-slate-200/80 shadow-xs">
+                            <i data-lucide="alert-circle" class="w-5 h-5 text-rose-500 shrink-0 mt-0.5"></i>
+                            <div>
+                                <strong class="block text-slate-800 font-semibold mb-0.5 break-keep">일회성 단발 교육으로 기억 상실</strong>
+                                <span class="text-slate-500 text-xs leading-normal block break-keep">교육 직후 흥미는 높으나 1주일 이내 현업 적용률 15% 미만으로 감소</span>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-3 bg-white p-4 rounded-xl border border-slate-200/80 shadow-xs">
+                            <i data-lucide="alert-circle" class="w-5 h-5 text-rose-500 shrink-0 mt-0.5"></i>
+                            <div>
+                                <strong class="block text-slate-800 font-semibold mb-0.5 break-keep">추상적 이론 위주로 실천 어려움</strong>
+                                <span class="text-slate-500 text-xs leading-normal block break-keep">교구재나 체계적 지표 없이 강의자의 입담에만 의존하는 교육 한계</span>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-3 bg-white p-4 rounded-xl border border-slate-200/80 shadow-xs">
+                            <i data-lucide="alert-circle" class="w-5 h-5 text-rose-500 shrink-0 mt-0.5"></i>
+                            <div>
+                                <strong class="block text-slate-800 font-semibold mb-0.5 break-keep">정량적 사후 평가 및 지표 부재</strong>
+                                <span class="text-slate-500 text-xs leading-normal block break-keep">교육 후 성과 측정이 불가능하여 예산 재배정 및 사후 연계 곤란</span>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- AFTER (도입 후) -->
+                <div class="bg-navy text-white p-6 sm:p-8 rounded-2xl border-2 border-teal/40 shadow-xl relative overflow-hidden reveal delay-200">
+                    <div class="absolute -top-10 -right-10 w-40 h-40 bg-teal/20 rounded-full blur-2xl"></div>
+                    <div class="flex items-center gap-3 mb-6 relative z-10">
+                        <span class="w-8 h-8 rounded-full bg-teal text-white font-bold text-sm flex items-center justify-center shrink-0">✓</span>
+                        <h3 class="text-lg sm:text-xl font-bold text-white break-keep">KSUI 체계적 모듈 솔루션 도입 후</h3>
+                    </div>
+                    <ul class="space-y-4 text-slate-200 text-sm relative z-10">
+                        <li class="flex items-start gap-3 bg-white/10 p-4 rounded-xl border border-white/15 backdrop-blur-sm">
+                            <i data-lucide="check-circle-2" class="w-5 h-5 text-teal-light shrink-0 mt-0.5"></i>
+                            <div>
+                                <strong class="block text-white font-semibold mb-0.5 break-keep">자체 검사지 + 힐링 교구재 실습 연계</strong>
+                                <span class="text-slate-300 text-xs leading-normal block break-keep">손으로 직접 다루는 교구재를 활용해 교육 몰입도 96.5% 달성</span>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-3 bg-white/10 p-4 rounded-xl border border-white/15 backdrop-blur-sm">
+                            <i data-lucide="check-circle-2" class="w-5 h-5 text-teal-light shrink-0 mt-0.5"></i>
+                            <div>
+                                <strong class="block text-white font-semibold mb-0.5 break-keep">임상 데이터 기반 정교한 성향 분석</strong>
+                                <span class="text-slate-300 text-xs leading-normal block break-keep">빅데이터 알고리즘 기반 타당도 보증으로 개개인 기질 특성 명확 파악</span>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-3 bg-white/10 p-4 rounded-xl border border-white/15 backdrop-blur-sm">
+                            <i data-lucide="check-circle-2" class="w-5 h-5 text-teal-light shrink-0 mt-0.5"></i>
+                            <div>
+                                <strong class="block text-white font-semibold mb-0.5 break-keep">디지털 라이선스 &amp; 사후 보고서 제공</strong>
+                                <span class="text-slate-300 text-xs leading-normal block break-keep">기관 맞춤형 성과 분석 데이터와 지속 가능한 파트너십 구축</span>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 상담 문의 CTA (Call to Action) -->
+    <section class="py-20 bg-slate-900 text-white relative overflow-hidden">
+        <div class="max-w-5xl mx-auto px-6 text-center relative z-10 reveal">
+            <span class="text-teal-light text-xs font-bold tracking-[0.25em] uppercase block mb-3">CUSTOMIZED SOLUTION</span>
+            <h2 class="text-2xl sm:text-3xl md:text-5xl font-bold mb-6 tracking-tight break-keep">
+                귀 기관에 가장 최적화된<br>성공 솔루션을 제안해 드립니다.
+            </h2>
+            <p class="text-slate-300 text-xs sm:text-base md:text-lg mb-8 max-w-2xl mx-auto font-light break-keep">
+                기업 임직원 교육, 대학 진로 캠프, 지자체 사업 및 강사 과정까지 전문가가 직접 맞춤형 상담과 제안서를 전달해 드립니다.
+            </p>
+            <button class="modal-trigger bg-teal hover:bg-teal-light text-white px-6 sm:px-8 py-3.5 sm:py-4 rounded-xl font-bold text-sm sm:text-base md:text-lg transition-all duration-300 shadow-lg hover:shadow-teal/30 hover:-translate-y-1 inline-flex items-center justify-center gap-2 cursor-pointer break-keep w-full sm:w-auto" data-target="modal-contact">
+                <i data-lucide="send" class="w-4 h-4 sm:w-5 sm:h-5"></i> 맞춤형 비즈니스 상담 신청하기
+            </button>
+        </div>
+    </section>
+
+    <!-- 푸터 -->
+    <footer class="bg-[#0F172A] pt-16 pb-8 border-t-4 border-teal relative overflow-hidden">
+        <i data-lucide="book-open-check" class="absolute -right-12 -bottom-12 w-64 h-64 text-slate-800/50 rotate-12 pointer-events-none"></i>
+
+        <div class="max-w-7xl mx-auto px-6 relative z-10">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
+
+                <div class="lg:col-span-2">
+                    <div class="flex items-center gap-2 mb-6">
+                        <img src="images/logo_w.png" alt="한국자기이해교육원 로고" class="h-8 object-contain">
+                        <span class="text-white font-bold text-xl tracking-tight">한국자기이해교육원</span>
+                    </div>
+                    <p class="text-slate-400 text-sm leading-relaxed mb-6 max-w-sm">
+                        과학적 성향 검사를 통한 자기 정체성 확립, 전문가 양성 및 공공 교육의 표준을 제시합니다.
+                    </p>
+                </div>
+
+                <div class="col-span-1 lg:col-span-2 grid grid-cols-2 gap-8 text-sm text-slate-400">
+                    <div>
+                        <h4 class="text-white font-semibold mb-4 text-xs tracking-widest uppercase border-b border-slate-700 pb-2 inline-block">NAVIGATION</h4>
+                        <ul class="space-y-2.5 font-light">
+                            <li><a href="Menu_1.html" class="hover:text-white transition-colors flex items-center gap-2"><i data-lucide="chevron-right" class="w-3.5 h-3.5 text-teal-400"></i>기관소개</a></li>
+                            <li><a href="Menu_2.html" class="hover:text-white transition-colors flex items-center gap-2"><i data-lucide="chevron-right" class="w-3.5 h-3.5 text-teal-400"></i>비즈니스</a></li>
+                            <li><a href="Menu_4.html" class="hover:text-white transition-colors flex items-center gap-2"><i data-lucide="chevron-right" class="w-3.5 h-3.5 text-teal-400"></i>성공사례</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="text-white font-semibold mb-4 text-xs tracking-widest uppercase border-b border-slate-700 pb-2 inline-block">SERVICES</h4>
+                        <ul class="space-y-2.5 font-light">
+                            <li><a href="Menu_2_1.html" class="hover:text-white transition-colors flex items-center gap-2"><i data-lucide="chevron-right" class="w-3.5 h-3.5 text-teal-400"></i>성향분석 및 교육</a></li>
+                            <li><a href="Menu_2_2.html" class="hover:text-white transition-colors flex items-center gap-2"><i data-lucide="chevron-right" class="w-3.5 h-3.5 text-teal-400"></i>자격증 과정</a></li>
+                            <li><a href="Menu_2_3.html" class="hover:text-white transition-colors flex items-center gap-2"><i data-lucide="chevron-right" class="w-3.5 h-3.5 text-teal-400"></i>기업 컨설팅</a></li>
+                            <li><button class="modal-trigger text-left hover:text-white transition-colors flex items-center gap-2 cursor-pointer" data-target="modal-contact"><i data-lucide="chevron-right" class="w-3.5 h-3.5 text-teal-400"></i>온라인 문의</button></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="border-t border-slate-800 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-slate-500">
+                <p>© 2026 한국자기이해교육원 KSUI. All rights reserved.</p>
+                <div class="flex gap-6">
+                    <a href="#" class="hover:text-white transition-colors">이용약관</a>
+                    <a href="#" class="hover:text-white transition-colors font-semibold">개인정보처리방침</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 문의하기 팝업 모달 -->
+    <div id="modal-contact" class="modal-overlay fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4" style="opacity: 0; visibility: hidden; transition: opacity 0.3s ease, visibility 0.3s ease;">
+        <div class="modal-card bg-white rounded-2xl max-w-lg w-full max-h-[90vh] overflow-y-auto shadow-2xl p-8 relative">
+            <button class="modal-close absolute right-4 top-4 w-10 h-10 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-500 hover:text-navy transition font-bold text-xl">&times;</button>
+            <div class="mb-8">
+                <h3 class="text-2xl font-bold text-navy mb-2">문의 접수</h3>
+                <p class="text-slate-500 text-sm break-keep">기관명, 이름, 이메일, 상담 의뢰 내용을 작성해 주세요.</p>
+            </div>
+            <form class="space-y-4 text-left" onsubmit="event.preventDefault(); this.closest('.modal-overlay').classList.remove('show'); document.body.style.overflow = ''; alert('문의가 성공적으로 접수되었습니다.');">
+                <div>
+                    <label class="block text-sm font-medium text-slate-700 mb-1">기관명</label>
+                    <input type="text" required class="w-full border border-slate-200 rounded-lg p-3 focus:outline-none focus:border-teal focus:ring-2 focus:ring-teal/20 transition text-sm">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-slate-700 mb-1">이름</label>
+                    <input type="text" required class="w-full border border-slate-200 rounded-lg p-3 focus:outline-none focus:border-teal focus:ring-2 focus:ring-teal/20 transition text-sm">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-slate-700 mb-1">이메일</label>
+                    <input type="email" required class="w-full border border-slate-200 rounded-lg p-3 focus:outline-none focus:border-teal focus:ring-2 focus:ring-teal/20 transition text-sm">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-slate-700 mb-1">상담 의뢰 내용</label>
+                    <textarea required rows="4" class="w-full border border-slate-200 rounded-lg p-3 focus:outline-none focus:border-teal focus:ring-2 focus:ring-teal/20 transition text-sm resize-none"></textarea>
+                </div>
+                <button type="submit" class="w-full bg-navy text-white px-8 py-3 rounded-lg font-semibold hover:bg-navy-dark transition shadow-sm mt-4">제출하기</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- 사례 세부 팝업 레이어 모달 (Case Detail Modal Container) -->
+    <div id="modal-case-detail" class="modal-overlay fixed inset-0 bg-black/70 backdrop-blur-sm z-[70] flex items-center justify-center p-4" style="display:none; opacity: 0; visibility: hidden; transition: opacity 0.3s ease, visibility 0.3s ease;">
+        <div class="modal-card bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl p-8 relative">
+            <button id="case-modal-close" class="absolute right-5 top-5 w-10 h-10 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-500 hover:text-navy transition font-bold text-xl cursor-pointer">&times;</button>
+            <div id="case-modal-body">
+                <!-- 동적 모달 내용 삽입 -->
+            </div>
+        </div>
+    </div>
+
+    <!-- 사례 필터링 & 세부 모달 스크립트 -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // 카테고리 필터링 탭
+            const tabs = document.querySelectorAll('.case-tab');
+            const cards = document.querySelectorAll('.case-card');
+
+            tabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    tabs.forEach(t => {
+                        t.classList.remove('bg-navy', 'text-white', 'shadow-sm', 'active');
+                        t.classList.add('text-slate-600', 'hover:text-navy', 'hover:bg-slate-50');
+                    });
+                    tab.classList.remove('text-slate-600', 'hover:text-navy', 'hover:bg-slate-50');
+                    tab.classList.add('bg-navy', 'text-white', 'shadow-sm', 'active');
+
+                    const filter = tab.getAttribute('data-filter');
+
+                    cards.forEach(card => {
+                        if (filter === 'all' || card.classList.contains(filter)) {
+                            card.style.display = 'flex';
+                            card.style.opacity = '1';
+                        } else {
+                            card.style.display = 'none';
+                            card.style.opacity = '0';
+                        }
+                    });
+                });
+            });
+
+            // 사례 상세 모달 데이터
+            const caseData = {
+                'case-1': {
+                    category: 'B2B 기업 교육',
+                    title: '주요 대기업 신입사원 조기적응 & 성향 워크숍',
+                    client: '주요 대기업 인재개발원',
+                    img: 'images/hero_4.jpg',
+                    metrics: [
+                        { label: '만족도', val: '96.5%' },
+                        { label: '팀 몰입도', val: '+26%' },
+                        { label: '수료 인원', val: '450명' }
+                    ],
+                    challenge: '신입사원 입사 초기 조직 적응 및 기질 차이로 인한 팀 커뮤니케이션 오해 발생.',
+                    solution: 'KSUI 오프라인 성향 검사지 및 힐링 교구재를 활용하여 팀원별 타고난 본질 성향을 파악하고, 상호 이해를 돕는 구조화된 실습 워크숍 진행.',
+                    result: '교육 만족도 96.5%를 달성했으며, 사후 평가 결과 팀 몰입도 지수가 26% 상승하고 직무 적응도가 안정화되었습니다.',
+                    testimonial: '"단순 특강이 아니라 서로의 성향 차이를 직접 눈으로 확인하고 상호작용하는 교구재 실습 덕분에 신입사원들의 호응이 매우 컸습니다."'
+                },
+                'case-2': {
+                    category: 'B2G 공공·대학',
+                    title: '주요 대학 전교생 자기이해 기반 진로·취업 캠프',
+                    client: '수도권 주요 대학 대학일자리플러스센터',
+                    img: 'images/hero_1.jpg',
+                    metrics: [
+                        { label: '진로 명확도', val: '92.5%' },
+                        { label: '재참여 의사', val: '94.8%' },
+                        { label: '진단 인원', val: '1,200명' }
+                    ],
+                    challenge: '학생들의 막연한 진로 불안감과 자신의 적성에 맞는 맞춤형 직무 탐색 기회 부족.',
+                    solution: '재학생 1,200명 대상 KSUI 디지털 성향 검사 라이선스 공급 및 전공별 맞춤 진로 멘토링 프로그램 연계.',
+                    result: '참여자 92.5%가 자신의 강점 기질에 기반한 구체적인 진로 방향성을 확립했습니다.',
+                    testimonial: '"나를 먼저 깊이 파악하고 나니 어떤 직무가 나에게 맞는지 확신이 생겼습니다."'
+                },
+                'case-3': {
+                    category: 'B2C 자격·개인',
+                    title: '자기이해지도사 1급 마스터 과정',
+                    client: 'KSUI 자격센터',
+                    img: 'images/hero_2.jpg',
+                    metrics: [
+                        { label: '이수 완료율', val: '93.8%' },
+                        { label: '강사 출강율', val: '67.5%' },
+                        { label: '누적 수료', val: '1,500명' }
+                    ],
+                    challenge: '상담·교육 분야 취업 희망자들의 공신력 있는 자격증 및 실질적 강의 출강 기회 부족.',
+                    solution: '한국직업능력연구원 정식 등록 1급 지도사 커리큘럼 제공 및 KSUI 파트너 강사 몰 유통 권한 지원.',
+                    result: '누적 1,500여 명 지도사 배출, 수료생 67.5%가 실제 강의 활동 및 프리랜서 상담사로 수익창출 성공.',
+                    testimonial: '"자격증 취득에 그치지 않고 실제 교구재 유통과 강의 기회까지 연결해주는 실속 있는 과정입니다."'
+                },
+                'case-4': {
+                    category: 'B2G 공공·지자체',
+                    title: '광역 지자체 청년 정체성 확립 & 힐링 교구재 프로젝트',
+                    client: '광역 지자체 청년정책과',
+                    img: 'images/hero_3.jpg',
+                    metrics: [
+                        { label: '사업 만족도', val: '95.2%' },
+                        { label: '기관 확대', val: '8개소' },
+                        { label: '수혜 청년', val: '1,800명' }
+                    ],
+                    challenge: '지역 청년들의 정서적 고립감 해소 및 지속 가능한 청년 지원 프로그램 필요.',
+                    solution: '지자체 청년 공간 8개소에 힐링 교구재 키트와 성향 진단 모듈을 배치하여 상시 상담 인프라 구축.',
+                    result: '지자체 청년 사업 평가 우수기관 선정 및 타 지역 확대 협약 체결.',
+                    testimonial: '"청년들이 부담 없이 들어와 스스로 성향을 탐색하고 위로를 얻는 좋은 정책 교구재입니다."'
+                },
+                'case-5': {
+                    category: 'B2B 기업 교육',
+                    title: '주요 대기업 팀장급 기질 다면 진단 & 그룹 코칭',
+                    client: '주요 대기업 인재개발실',
+                    img: 'images/hero_5.png',
+                    metrics: [
+                        { label: '리더십 지수', val: '+24%' },
+                        { label: '소통 만족도', val: '93.2%' },
+                        { label: '코칭 인원', val: '280명' }
+                    ],
+                    challenge: '세대 간 소통 격차 및 리더의 세분화된 성향 파악에 기반한 세심한 조직 관리 필요.',
+                    solution: '팀장 280명 대상 다면 기질 진단 실시 후 팀원 성향 맞춤 피드백 및 리더십 코칭 진행.',
+                    result: '팀장 리더십 역량 지수 24% 상승 및 조직 내 소통 만족도 93.2% 달성.',
+                    testimonial: '"팀원들을 나와 다른 인격체로 이해하게 되면서 조직 관리 방식이 유연해졌습니다."'
+                },
+                'case-6': {
+                    category: 'B2C 자격·개인',
+                    title: '프리랜서 강사 교구재 유통 & 출강 커리어',
+                    client: 'KSUI 강사 상생 플랫폼',
+                    img: 'images/hero_6.jpg',
+                    metrics: [
+                        { label: '평균 수익', val: '1.6배' },
+                        { label: '파트너 평점', val: '96.5%' },
+                        { label: '연계 강의', val: '180건' }
+                    ],
+                    challenge: '1인 강사들의 고품질 교구재 수급 난항 및 소량 구매 시 과도한 원가 부담.',
+                    solution: 'KSUI 파트너 전용 온라인 몰을 통한 교구재 대량 공급가 제공 및 B2B 출강 연계.',
+                    result: '파트너 강사 평균 월 수익 1.6배 증가 및 연계 강의 180건 달성.',
+                    testimonial: '"교구재 퀄리티가 워낙 뛰어난 데다 원가 부담을 낮춰주어 강의 경쟁력이 한층 올라갔습니다."'
+                }
+            };
+
+            const caseModal = document.getElementById('modal-case-detail');
+            const caseModalBody = document.getElementById('case-modal-body');
+            const caseModalClose = document.getElementById('case-modal-close');
+
+            document.querySelectorAll('.case-modal-open').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const key = btn.getAttribute('data-case');
+                    const data = caseData[key];
+                    if (!data) return;
+
+                    caseModalBody.innerHTML = `
+                        <div class="mb-6">
+                            <span class="inline-block px-3 py-1 bg-teal/10 text-teal font-bold text-xs rounded-full mb-2">${data.category}</span>
+                            <h3 class="text-xl sm:text-2xl font-bold text-navy leading-tight break-keep">${data.title}</h3>
+                            <p class="text-slate-500 text-xs mt-1 break-keep">고객사/기관: ${data.client}</p>
+                        </div>
+
+                        <div class="rounded-2xl overflow-hidden mb-6 h-48 sm:h-56 bg-slate-100">
+                            <img src="${data.img}" class="w-full h-full object-cover" alt="${data.title}">
+                        </div>
+
+                        <div class="grid grid-cols-3 gap-2 sm:gap-3 bg-slate-50 p-3 sm:p-4 rounded-2xl border border-slate-100 mb-6 text-center">
+                            ${data.metrics.map(m => `
+                                <div>
+                                    <span class="block text-[10px] sm:text-xs text-slate-500 font-medium mb-0.5 break-keep">${m.label}</span>
+                                    <span class="text-base sm:text-lg font-bold text-navy font-mono">${m.val}</span>
+                                </div>
+                            `).join('')}
+                        </div>
+
+                        <div class="space-y-4 text-xs sm:text-sm text-slate-600 leading-relaxed mb-6">
+                            <div class="bg-rose-50/60 p-3.5 sm:p-4 rounded-xl border border-rose-100">
+                                <strong class="block text-rose-700 font-bold mb-1 break-keep">📌 해결 과제 (Challenge)</strong>
+                                <p class="text-slate-700 break-keep">${data.challenge}</p>
+                            </div>
+                            <div class="bg-teal/5 p-3.5 sm:p-4 rounded-xl border border-teal/10">
+                                <strong class="block text-teal-800 font-bold mb-1 break-keep">💡 적용 솔루션 (Solution)</strong>
+                                <p class="text-slate-700 break-keep">${data.solution}</p>
+                            </div>
+                            <div class="bg-navy/5 p-3.5 sm:p-4 rounded-xl border border-navy/10">
+                                <strong class="block text-navy font-bold mb-1 break-keep">📈 주요 성과 (Impact)</strong>
+                                <p class="text-slate-700 break-keep">${data.result}</p>
+                            </div>
+                        </div>
+
+                        <blockquote class="bg-slate-100 p-3.5 sm:p-4 rounded-xl italic text-xs text-slate-600 border-l-4 border-teal mb-6 break-keep">
+                            ${data.testimonial}
+                        </blockquote>
+
+                        <div class="flex justify-end">
+                            <button class="modal-trigger bg-navy text-white px-5 sm:px-6 py-2.5 rounded-xl font-semibold text-xs sm:text-sm hover:bg-navy-dark transition cursor-pointer w-full sm:w-auto" data-target="modal-contact" onclick="document.getElementById('modal-case-detail').style.display='none'">
+                                이 솔루션 상담 신청하기
+                            </button>
+                        </div>
+                    `;
+
+                    caseModal.style.display = 'flex';
+                    setTimeout(() => {
+                        caseModal.style.opacity = '1';
+                        caseModal.style.visibility = 'visible';
+                    }, 10);
+                    document.body.style.overflow = 'hidden';
+                });
+            });
+
+            caseModalClose.addEventListener('click', () => {
+                caseModal.style.opacity = '0';
+                caseModal.style.visibility = 'hidden';
+                setTimeout(() => {
+                    caseModal.style.display = 'none';
+                    document.body.style.overflow = '';
+                }, 300);
+            });
+        });
+    </script>
+</body>
+
+</html>

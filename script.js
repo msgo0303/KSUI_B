@@ -212,7 +212,7 @@ function renderNav(navData) {
     if (navBrand) navBrand.textContent = navData.brand;
 
     const path = window.location.pathname.toLowerCase();
-    const isSubPage = path.includes('menu_2_1') || path.includes('menu_2_2') || path.includes('menu_2_3') || path.includes('menu_3') || path.includes('personal');
+    const isSubPage = path.includes('menu_2_1') || path.includes('menu_2_2') || path.includes('menu_2_3') || path.includes('menu_3') || path.includes('menu_4') || path.includes('personal');
 
     // PC 메뉴 렌더링
     const pcMenuContainer = document.querySelector('nav .hidden.md\\:flex');
@@ -643,6 +643,7 @@ function refreshNavSkin() {
     if (path.includes('menu_1')) activeMainHref = 'Menu_1.html';
     else if (path.includes('menu_2_1') || path.includes('menu_2_2') || path.includes('menu_2_3') || (path.includes('menu_2.html') || path.endsWith('menu_2') || path.endsWith('menu_2/'))) activeMainHref = 'Menu_2.html';
     else if (path.includes('menu_3') || path.includes('personal')) activeMainHref = 'Menu_3.html';
+    else if (path.includes('menu_4')) activeMainHref = 'Menu_4.html';
 
     // 상시 흰색 고정 스킨을 적용할 서브페이지 리스트 (Menu_3.html 및 personal.html 포함)
     const isSubPage = path.includes('menu_2_1') || path.includes('menu_2_2') || path.includes('menu_2_3') || path.includes('menu_3') || path.includes('personal');
