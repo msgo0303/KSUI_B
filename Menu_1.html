@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="ko" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>기관소개 | 한국자기이해교육원 KSUI</title>
+
+    <!-- Pretendard Font -->
+    <link rel="stylesheet" as="style" crossorigin=""
+        href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Tailwind Config -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        navy: { DEFAULT: '#1E3A8A', light: '#2563EB', dark: '#0F172A' },
+                        teal: { DEFAULT: '#0F766E', light: '#14B8A6' },
+                        slatebg: '#F8FAFC',
+                    },
+                    fontFamily: {
+                        sans: ['Pretendard', 'sans-serif'],
+                    },
+                    transitionDuration: {
+                        '1500': '1500ms',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- 외부 분리 CSS 파일 연결 -->
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- 외부 분리 JavaScript 파일 연결 (defer) -->
+    <script src="script.js" defer></script>
+</head>
+
+<body class="bg-white text-slate-900 font-sans antialiased overflow-x-hidden selection:bg-teal selection:text-white">
+
+    <!-- 상단 네비게이션바 -->
+    <nav class="fixed w-full z-50 top-0 transition-all duration-300 bg-transparent" id="navbar">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center relative z-50" id="nav-container">
+
+            <div class="flex items-center gap-3 cursor-pointer" onclick="location.href='index.html'">
+                <img src="images/logo_w.png" alt="한국자기이해교육원 로고" class="h-8 object-contain" id="nav-logo-box">
+                <span class="text-white font-semibold tracking-tight text-lg drop-shadow-md transition-colors"
+                    id="nav-brand">한국자기이해교육원</span>
+            </div>
+
+            <!-- PC 버전 메뉴 구역 -->
+            <div class="hidden md:flex gap-8 items-center">
+                <a href="Menu_1.html"
+                    class="nav-link text-white/90 hover:text-white text-sm font-medium transition-colors drop-shadow-sm">기관소개</a>
+                <a href="Menu_2.html"
+                    class="nav-link text-white/90 hover:text-white text-sm font-medium transition-colors drop-shadow-sm">비즈니스</a>
+                
+                
+                <button
+                    class="modal-trigger bg-teal text-white px-5 py-2 rounded-md text-sm font-medium hover:bg-teal-600 transition-colors shadow-sm cursor-pointer"
+                    data-target="modal-contact">문의하기</button>
+            </div>
+
+            <!-- 모바일 햄버거 메뉴 버튼 -->
+            <button class="block md:hidden text-white focus:outline-none transition-colors"
+                id="mobile-menu-btn">
+                <i data-lucide="menu" class="w-6 h-6"></i>
+            </button>
+        </div>
+
+        <!-- 모바일 드로어 영역 -->
+        <div id="mobile-drawer"
+            class="absolute top-full left-0 w-full bg-transparent overflow-hidden transition-all duration-300 ease-in-out flex flex-col md:hidden"
+            style="height: 0px; opacity: 0;">
+            <div class="py-6 px-6 flex flex-col gap-5 border-t border-white/10 transition-colors duration-300" id="mobile-drawer-content">
+                <a href="Menu_1.html"
+                    class="mobile-link text-white/80 hover:text-white text-base font-medium transition-colors py-1">기관소개</a>
+                <a href="Menu_2.html"
+                    class="mobile-link text-slate-600 hover:text-navy text-base font-medium transition-colors py-1">비즈니스</a>
+                
+                
+                <button
+                    class="modal-trigger text-slate-600 hover:text-navy text-base font-medium transition-colors py-1 text-left w-full cursor-pointer"
+                    data-target="modal-contact"
+                    onclick="toggleMobileMenu()">문의하기</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 히어로 영역 -->
+    <header class="relative w-full h-[50vh] md:h-[65vh] overflow-hidden flex items-center justify-center bg-slate-900">
+        <img src="images/menu1/menu_1_0.jpg" alt="Academic Background" id="hero-bg"
+            class="absolute inset-0 w-full h-full object-cover scale-110 opacity-0 transition-all duration-1500 ease-out transform origin-center">
+        <div class="absolute inset-0 bg-black/50 z-10"></div>
+        <div class="relative z-20 text-center px-6">
+            <h2 id="hero-text"
+                class="text-4xl md:text-5xl lg:text-6xl font-bold text-white tracking-tight leading-[1.2] translate-y-12 opacity-0 transition-all duration-1000 ease-out delay-300">
+                한국자기이해교육원 <br> <span class="text-teal-400">기관소개</span>
+            </h2>
+        </div>
+    </header>
+
+    <!-- 브랜드 캔버스 영역 -->
+    <section id="brand-canvas-section" class="relative h-[200vh] bg-slatebg">
+        <div class="sticky top-0 h-screen w-full flex items-center justify-center overflow-hidden py-24">
+
+            <div id="brand-box"
+                class="bg-navy flex flex-col items-center justify-center text-white will-change-[width,height,border-radius] shadow-2xl relative overflow-hidden"
+                style="width: 320px; height: 320px; border-radius: 24px;">
+
+                <div class="absolute inset-0 opacity-5"
+                    style="background-image: radial-gradient(#ffffff 1px, transparent 1px); background-size: 20px 20px;"></div>
+
+                <div class="relative z-10 flex flex-col items-center flex-shrink-0 transition-transform duration-500 text-center px-6"
+                    id="brand-content">
+                    <div class="w-20 h-20 md:w-24 md:h-24 bg-white/10 backdrop-blur-sm rounded-2xl flex items-center justify-center mb-6 border border-white/20 shadow-inner">
+                        <img src="images/logo_w.png" alt="한국자기이해교육원 로고" class="w-12 h-12 md:w-16 md:h-16 object-contain">
+                    </div>
+
+                    <h3 id="brand-title"
+                        class="text-2xl md:text-3xl font-bold tracking-tight mb-2 whitespace-nowrap transition-all duration-300"
+                        style="opacity: 0; transform: translateY(15px);">한국자기이해교육원</h3>
+
+                    <p id="brand-sub"
+                        class="text-teal-400 font-medium tracking-widest text-sm whitespace-nowrap uppercase mb-4 transition-all duration-300"
+                        style="opacity: 0; transform: translateY(15px);">KSUI</p>
+
+                    <h4 id="brand-desc"
+                        class="text-white/80 font-normal text-sm md:text-base leading-relaxed max-w-sm break-keep transition-all duration-300"
+                        style="opacity: 0; transform: translateY(15px);">
+                        과학적 분석과 체계적인 교육 인프라로 <br> 개인의 고유한 가치를 발견하고 증명합니다.
+                    </h4>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- 소개 및 지표 영역 -->
+    <section class="py-24 md:py-32 bg-white relative z-10">
+        <div class="max-w-7xl mx-auto px-6">
+
+            <div class="max-w-4xl mx-auto text-center mb-20 reveal-up">
+                <h2 class="text-3xl md:text-4xl lg:text-5xl font-bold text-navy leading-tight mb-8 break-keep tracking-tight">
+                    "객관적 지표로 고유함을 증명하고,<br class="hidden md:block"> 체계적 시스템으로 성장을 디자인합니다."
+                </h2>
+                <p class="text-lg md:text-xl text-slate-600 leading-relaxed font-light break-keep">
+                    한국자기이해교육원은 공공성과 공익적 가치를 최우선으로 두며, 단순한 이론에 그치지 않고 시장에서 자립할 수 있는 강력한 비즈니스 툴킷과 자격 과정 인프라를 증명해 나갑니다.
+                </p>
+            </div>
+
+            <!-- 지표 그리드 -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-12" id="metrics-container">
+
+                <div class="p-8 bg-slatebg rounded-2xl border border-slate-100 flex flex-col items-center text-center shadow-sm hover:shadow-md transition-shadow">
+                    <div class="w-14 h-14 bg-teal/10 rounded-xl flex items-center justify-center mb-6 text-teal-600">
+                        <i data-lucide="building-2" class="w-7 h-7"></i>
+                    </div>
+                    <p class="text-slate-500 font-medium text-sm tracking-widest mb-2">협업한 기관</p>
+                    <div class="text-5xl font-bold text-navy mb-4 font-mono tracking-tighter flex items-center justify-center">
+                        <span class="counter-val" data-target="150">0</span><span class="text-teal-500 ml-1">+</span>
+                    </div>
+                    <p class="text-sm text-slate-400 font-light break-keep">대학교, 대기업, 공공기관 산학협력 누적</p>
+                </div>
+
+                <div class="p-8 bg-slatebg rounded-2xl border border-slate-100 flex flex-col items-center text-center shadow-sm hover:shadow-md transition-shadow">
+                    <div class="w-14 h-14 bg-navy/5 rounded-xl flex items-center justify-center mb-6 text-navy">
+                        <i data-lucide="users" class="w-7 h-7"></i>
+                    </div>
+                    <p class="text-slate-500 font-medium text-sm tracking-widest mb-2">민간 자격증 합격</p>
+                    <div class="text-5xl font-bold text-navy mb-4 font-mono tracking-tighter flex items-center justify-center">
+                        <span class="counter-val" data-target="10250">0</span><span class="text-teal-500 ml-1">+</span>
+                    </div>
+                    <p class="text-sm text-slate-400 font-light break-keep">정식 등록 지도사 배출 규모</p>
+                </div>
+
+                <div class="p-8 bg-slatebg rounded-2xl border border-slate-100 flex flex-col items-center text-center shadow-sm hover:shadow-md transition-shadow">
+                    <div class="w-14 h-14 bg-teal/10 rounded-xl flex items-center justify-center mb-6 text-teal-600">
+                        <i data-lucide="package" class="w-7 h-7"></i>
+                    </div>
+                    <p class="text-slate-500 font-medium text-sm tracking-widest mb-2">개발한 교구재</p>
+                    <div class="text-5xl font-bold text-navy mb-4 font-mono tracking-tighter flex items-center justify-center">
+                        <span class="counter-val" data-target="45">0</span><span class="text-teal-500 ml-1">+</span>
+                    </div>
+                    <p class="text-sm text-slate-400 font-light break-keep">자체 특허 평가 진단지 및 감정 툴킷 카드 세트</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 경쟁력 (Strengths) 영역 -->
+    <section class="py-24 md:py-32 bg-slatebg overflow-hidden relative">
+        <div class="max-w-7xl mx-auto px-6">
+
+            <div class="text-center mb-20 reveal-up">
+                <span class="text-teal font-bold text-sm tracking-widest block mb-3 uppercase">Structural Strengths</span>
+                <h2 class="text-3xl md:text-4xl font-bold text-navy tracking-tight">KSUI 경쟁력</h2>
+            </div>
+
+            <!-- 경쟁력 그리드 리스트 -->
+            <div class="space-y-24 md:space-y-32">
+
+                <!-- 01 -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-24 items-center">
+                    <div class="matrix-el matrix-left opacity-0 -translate-x-[50px] transition-all duration-1000 ease-out order-last lg:order-none">
+                        <div class="relative w-full aspect-[4/3] rounded-2xl overflow-hidden shadow-xl border border-slate-200">
+                            <img src="images/menu1/menu_1_1.jpg" alt="Academic Research" class="w-full h-full object-cover">
+                            <div class="absolute inset-0 bg-navy/10 mix-blend-multiply"></div>
+                        </div>
+                    </div>
+                    <div class="matrix-el matrix-right opacity-0 translate-x-[50px] transition-all duration-1000 ease-out flex flex-col justify-center">
+                        <div class="text-teal font-mono text-xl md:text-2xl font-bold mb-4 opacity-70">01.</div>
+                        <h3 class="text-2xl md:text-3xl font-bold text-navy mb-6 break-keep tracking-tight">공인된 학술적 신뢰도</h3>
+                        <p class="text-slate-600 text-lg leading-relaxed font-light break-keep">
+                            특허청 기질 분석 특허 및 직능원 정식 등록 자격증 보유로 검증된 공공 교육을 제공합니다.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- 02 -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-24 items-center">
+                    <div class="matrix-el matrix-left opacity-0 -translate-x-[50px] transition-all duration-1000 ease-out flex flex-col justify-center order-first lg:order-none">
+                        <div class="text-teal font-mono text-xl md:text-2xl font-bold mb-4 opacity-70">02.</div>
+                        <h3 class="text-2xl md:text-3xl font-bold text-navy mb-6 break-keep tracking-tight">확실한 비즈니스 유틸리티</h3>
+                        <p class="text-slate-600 text-lg leading-relaxed font-light break-keep">
+                            교육 수료 후 파트너 출강 연계 및 교구재 다량 위탁 공급망 구축으로 확실한 ROI를 보장합니다.
+                        </p>
+                    </div>
+                    <div class="matrix-el matrix-right opacity-0 translate-x-[50px] transition-all duration-1000 ease-out">
+                        <div class="relative w-full aspect-[4/3] rounded-2xl overflow-hidden shadow-xl border border-slate-200">
+                            <img src="images/menu1/menu_1_2.jpg" alt="Corporate Workshop" class="w-full h-full object-cover">
+                            <div class="absolute inset-0 bg-teal/10 mix-blend-multiply"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 03 -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-24 items-center">
+                    <div class="matrix-el matrix-left opacity-0 -translate-x-[50px] transition-all duration-1000 ease-out order-last lg:order-none">
+                        <div class="relative w-full aspect-[4/3] rounded-2xl overflow-hidden shadow-xl border border-slate-200">
+                            <img src="images/menu1/menu_1_3.jpg"
+                                alt="Data Analytics" class="w-full h-full object-cover">
+                            <div class="absolute inset-0 bg-navy/10 mix-blend-multiply"></div>
+                        </div>
+                    </div>
+                    <div class="matrix-el matrix-right opacity-0 translate-x-[50px] transition-all duration-1000 ease-out flex flex-col justify-center">
+                        <div class="text-teal font-mono text-xl md:text-2xl font-bold mb-4 opacity-70">03.</div>
+                        <h3 class="text-2xl md:text-3xl font-bold text-navy mb-6 break-keep tracking-tight">자체 빅데이터 분석 솔루션</h3>
+                        <p class="text-slate-600 text-lg leading-relaxed font-light break-keep">
+                            수만 명의 누적 임상 데이터 알고리즘을 기반으로 한 오차 없는 다면적 기질 검사 시스템을 운영합니다.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- 04 -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-24 items-center">
+                    <div class="matrix-el matrix-left opacity-0 -translate-x-[50px] transition-all duration-1000 ease-out flex flex-col justify-center order-first lg:order-none">
+                        <div class="text-teal font-mono text-xl md:text-2xl font-bold mb-4 opacity-70">04.</div>
+                        <h3 class="text-2xl md:text-3xl font-bold text-navy mb-6 break-keep tracking-tight">강력한 파트너 상생 생태계</h3>
+                        <p class="text-slate-600 text-lg leading-relaxed font-light break-keep">
+                            전국 대학교 거점 확보 및 자격 소지 강사 전용 스마트 몰 인프라를 통한 동반 성장을 도모합니다.
+                        </p>
+                    </div>
+                    <div class="matrix-el matrix-right opacity-0 translate-x-[50px] transition-all duration-1000 ease-out">
+                        <div class="relative w-full aspect-[4/3] rounded-2xl overflow-hidden shadow-xl border border-slate-200">
+                            <img src="images/menu1/menu_1_4.webp" alt="Partnership Ecosystem" class="w-full h-full object-cover">
+                            <div class="absolute inset-0 bg-teal/10 mix-blend-multiply"></div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 오시는 길 영역 (주석 처리)
+    <section class="py-24 bg-white border-t border-slate-200">
+        <div class="max-w-7xl mx-auto px-6 reveal-up">
+
+            <div class="mb-12">
+                <span class="text-teal font-bold text-sm tracking-widest block mb-3 uppercase">Contact &amp; Access</span>
+                <h2 class="text-3xl md:text-4xl font-bold text-navy tracking-tight">오시는 길</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+
+                <div class="w-full h-[350px] bg-slate-100 rounded-2xl border border-slate-200 shadow-inner flex flex-col items-center justify-center text-slate-400 relative overflow-hidden group">
+                    <iframe
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3165.631433890137!2d127.0253457!3d37.4983422!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x357ca14ad3ef5b9d%3A0x6b80307963d76295!2z7ISc7Jq47m56rec6rWsIO2Gte2VqOuhnCAxMjM!5e0!3m2!1sko!2skr!4v1680000000000"
+                        class="w-full h-full border-0" allowfullscreen="" loading="lazy"
+                        referrerpolicy="no-referrer-when-downgrade">
+                    </iframe>
+                </div>
+
+                <div class="flex flex-col justify-center space-y-10">
+
+                    <div>
+                        <div class="flex items-center gap-3 mb-3 text-navy font-bold text-lg">
+                            <i data-lucide="map-pin" class="w-5 h-5 text-teal"></i>
+                            <h4>주소</h4>
+                        </div>
+                        <p class="text-slate-600 font-light leading-relaxed break-keep ml-8">
+                            서울특별시 강남구 테헤란로 123,<br>
+                            지식산업센터 15층 (KSU빌딩)
+                        </p>
+                    </div>
+
+                    <div>
+                        <div class="flex items-center gap-3 mb-3 text-navy font-bold text-lg">
+                            <i data-lucide="clock" class="w-5 h-5 text-teal"></i>
+                            <h4>운영 시간</h4>
+                        </div>
+                        <ul class="text-slate-600 font-light space-y-2 ml-8">
+                            <li>평일 <span class="font-medium text-slate-800">09:00 - 18:00</span></li>
+                            <li class="text-sm text-slate-500">(점심시간 12:00 - 13:00)</li>
+                            <li class="text-rose-500 font-medium pt-1">주말 및 공휴일 휴무</li>
+                        </ul>
+                    </div>
+
+                    <div>
+                        <div class="flex items-center gap-3 mb-3 text-navy font-bold text-lg">
+                            <i data-lucide="phone" class="w-5 h-5 text-teal"></i>
+                            <h4>연락처</h4>
+                        </div>
+                        <ul class="text-slate-600 font-light space-y-2 ml-8">
+                            <li class="flex items-center gap-2">
+                                <span class="text-slate-400 w-12 text-sm font-medium">Tel</span>
+                                <span class="font-mono font-medium text-slate-800">02-1234-5678</span>
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <span class="text-slate-400 w-12 text-sm font-medium">Email</span>
+                                <a href="mailto:contact@ksui.ac.kr" class="text-teal-600 hover:underline">contact@ksui.ac.kr</a>
+                            </li>
+                        </ul>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    </section>
+    -->
+
+    <!-- 푸터 -->
+    <footer class="bg-[#0F172A] pt-16 pb-8 border-t-4 border-teal relative overflow-hidden">
+        <i data-lucide="book-open-check"
+            class="absolute -right-12 -bottom-12 w-64 h-64 text-slate-800/50 rotate-12 pointer-events-none"></i>
+
+        <div class="max-w-7xl mx-auto px-6 relative z-10">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
+
+                <div class="lg:col-span-2">
+                    <div class="flex items-center gap-2 mb-6">
+                        <img src="images/logo_w.png" alt="한국자기이해교육원 로고" class="h-8 object-contain">
+                        <span class="text-white font-bold text-xl tracking-tight">한국자기이해교육원</span>
+                    </div>
+                    <p class="text-slate-400 text-sm leading-relaxed mb-6 max-w-sm">
+                        과학적 성향 검사를 통한 자기 정체성 확립, 전문가 양성 및 공공 교육의 표준을 제시합니다.
+                    </p>
+                </div>
+
+                <div class="col-span-1 lg:col-span-2 grid grid-cols-2 gap-8 text-sm text-slate-400">
+                    <div>
+                        <h4
+                            class="text-white font-semibold mb-4 text-xs tracking-widest uppercase border-b border-slate-700 pb-2 inline-block">
+                            NAVIGATION</h4>
+                        <ul class="space-y-2.5 font-light">
+                            <li><a href="Menu_1.html" class="hover:text-white transition-colors flex items-center gap-2"><i data-lucide="chevron-right" class="w-3.5 h-3.5 text-teal-400"></i>기관소개</a></li>
+                            <li><a href="Menu_2.html" class="hover:text-white transition-colors flex items-center gap-2"><i data-lucide="chevron-right" class="w-3.5 h-3.5 text-teal-400"></i>비즈니스</a></li>
+                            
+                            
+                        </ul>
+                    </div>
+                    <div>
+                        <h4
+                            class="text-white font-semibold mb-4 text-xs tracking-widest uppercase border-b border-slate-700 pb-2 inline-block">
+                            SERVICES</h4>
+                        <ul class="space-y-2.5 font-light">
+                            <li><a href="Menu_2_1.html" class="hover:text-white transition-colors flex items-center gap-2"><i data-lucide="chevron-right" class="w-3.5 h-3.5 text-teal-400"></i>성향분석 및 교육</a></li>
+                            <li><a href="Menu_2_2.html" class="hover:text-white transition-colors flex items-center gap-2"><i data-lucide="chevron-right" class="w-3.5 h-3.5 text-teal-400"></i>자격증 과정</a></li>
+                            <li><a href="Menu_2_3.html" class="hover:text-white transition-colors flex items-center gap-2"><i data-lucide="chevron-right" class="w-3.5 h-3.5 text-teal-400"></i>기업 컨설팅</a></li>
+                            <li><button class="modal-trigger text-left hover:text-white transition-colors flex items-center gap-2 cursor-pointer" data-target="modal-contact"><i data-lucide="chevron-right" class="w-3.5 h-3.5 text-teal-400"></i>온라인 문의</button></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="border-t border-slate-800 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-slate-500">
+                <p>© 2026 KSUI. All rights reserved.</p>
+                <div class="flex gap-6">
+                    <a href="#" class="hover:text-white transition-colors">이용약관</a>
+                    <a href="#" class="hover:text-white transition-colors font-semibold">개인정보처리방침</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 문의하기 팝업 모달 -->
+    <div id="modal-contact"
+        class="modal-overlay fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4"
+        style="opacity: 0; visibility: hidden; transition: opacity 0.3s ease, visibility 0.3s ease;">
+        <div class="modal-card bg-white rounded-2xl max-w-lg w-full max-h-[90vh] overflow-y-auto shadow-2xl p-8 relative">
+            <button
+                class="modal-close absolute right-4 top-4 w-10 h-10 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-500 hover:text-navy transition font-bold text-xl">
+                &times;
+            </button>
+            <div class="mb-8">
+                <h3 class="text-2xl font-bold text-navy mb-2">문의 접수</h3>
+                <p class="text-slate-500 text-sm break-keep">기관명, 이름, 이메일, 상담 의뢰 내용을 작성해 주세요.</p>
+            </div>
+            <form class="space-y-4 text-left"
+                onsubmit="event.preventDefault(); this.closest('.modal-overlay').classList.remove('show'); document.body.style.overflow = ''; alert('문의가 성공적으로 접수되었습니다.');">
+                <div>
+                    <label class="block text-sm font-medium text-slate-700 mb-1">기관명</label>
+                    <input type="text" required=""
+                        class="w-full border border-slate-200 rounded-lg p-3 focus:outline-none focus:border-teal focus:ring-2 focus:ring-teal/20 transition text-sm">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-slate-700 mb-1">이름</label>
+                    <input type="text" required=""
+                        class="w-full border border-slate-200 rounded-lg p-3 focus:outline-none focus:border-teal focus:ring-2 focus:ring-teal/20 transition text-sm">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-slate-700 mb-1">이메일</label>
+                    <input type="email" required=""
+                        class="w-full border border-slate-200 rounded-lg p-3 focus:outline-none focus:border-teal focus:ring-2 focus:ring-teal/20 transition text-sm">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-slate-700 mb-1">상담 의뢰 내용</label>
+                    <textarea required="" rows="4"
+                        class="w-full border border-slate-200 rounded-lg p-3 focus:outline-none focus:border-teal focus:ring-2 focus:ring-teal/20 transition text-sm resize-none"></textarea>
+                </div>
+                <button type="submit"
+                    class="w-full bg-navy text-white px-8 py-3 rounded-lg font-semibold hover:bg-navy-dark transition shadow-sm mt-4">
+                    제출하기
+                </button>
+            </form>
+        </div>
+    </div>
+
+</body>
+
+</html>

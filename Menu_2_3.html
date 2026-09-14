@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="ko" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>검사지 및 교구재 | 한국자기이해교육원</title>
+
+    <!-- Pretendard Font -->
+    <link rel="stylesheet" as="style" crossorigin=""
+        href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Tailwind Config -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        navy: { DEFAULT: '#1E3A8A', dark: '#0F172A' },
+                        teal: { DEFAULT: '#0F766E', light: '#14B8A6' },
+                        slatebg: '#F8FAFC',
+                    },
+                    fontFamily: {
+                        sans: ['Pretendard', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- 외부 분리 CSS 파일 연결 -->
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- 외부 분리 JavaScript 파일 연결 (defer) -->
+    <script src="script.js" defer></script>
+</head>
+
+<body class="bg-white text-slate-900 font-sans antialiased overflow-x-hidden selection:bg-teal selection:text-white">
+
+    <!-- 상단 반응형 통합 내비게이션 바 -->
+    <nav class="fixed w-full z-50 top-0 bg-white shadow-sm py-1 transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center relative z-50" id="nav-container">
+            
+            <!-- 좌측 로고 영역 (div 구조 변경 적용) -->
+            <div class="flex items-center gap-3 cursor-pointer" onclick="location.href='index.html'">
+                <img src="images/logo.png" alt="한국자기이해교육원 로고" class="h-8 object-contain" id="nav-logo-box">
+                <span class="text-navy font-semibold tracking-tight text-lg transition-colors" id="nav-brand">한국자기이해교육원</span>
+            </div>
+            
+            <!-- 우측 PC 버전 링크 -->
+            <div class="hidden md:flex gap-8 items-center">
+                <a href="Menu_1.html" class="nav-link text-slate-600 hover:text-navy text-sm font-medium transition-colors">기관소개</a>
+                <a href="Menu_2.html" class="nav-link text-navy font-bold text-sm transition-colors border-b-2 border-navy pb-0.5">비즈니스</a>
+                
+                
+                <button
+                    class="modal-trigger bg-teal text-white px-5 py-2 rounded-md text-sm font-medium hover:bg-teal-600 transition-colors shadow-sm cursor-pointer"
+                    data-target="modal-contact">문의하기</button>
+            </div>
+
+            <!-- 모바일 햄버거 메뉴 버튼 -->
+            <button class="block md:hidden text-slate-600 hover:text-navy focus:outline-none transition-colors" id="mobile-menu-btn">
+                <i data-lucide="menu" class="w-6 h-6"></i>
+            </button>
+        </div>
+
+        <!-- 모바일 드로어 영역 -->
+        <div id="mobile-drawer" class="absolute top-full left-0 w-full bg-white shadow-md overflow-hidden transition-all duration-300 ease-in-out flex flex-col md:hidden" style="height: 0px; opacity: 0;">
+            <div class="py-6 px-6 flex flex-col gap-5 border-t border-slate-100 transition-colors duration-300" id="mobile-drawer-content">
+                <a href="Menu_1.html" class="mobile-link text-slate-600 hover:text-navy text-base font-medium transition-colors py-1">기관소개</a>
+                <a href="Menu_2.html" class="mobile-link text-slate-600 hover:text-navy text-base font-medium transition-colors py-1">비즈니스</a>
+                
+                
+                <button
+                    class="modal-trigger text-slate-600 hover:text-navy text-base font-medium transition-colors py-1 text-left w-full cursor-pointer"
+                    data-target="modal-contact"
+                    onclick="toggleMobileMenu()">문의하기</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 히어로 섹션 (Breadcrumbs 포함) -->
+    <section class="pt-32 pb-24 px-6 bg-white relative overflow-hidden min-h-[60vh] flex flex-col justify-center border-b border-slate-100">
+        <div class="max-w-7xl mx-auto w-full relative z-10">
+            
+            <!-- Breadcrumbs -->
+            <div class="text-xs md:text-sm font-medium text-slate-500 mb-8 flex items-center gap-2 relative z-50">
+                <div class="relative group" id="dd1-wrap">
+                    <button class="flex items-center gap-1 hover:text-navy transition-colors focus:outline-none" id="btn-dd1">
+                        비즈니스 <i data-lucide="chevron-down" class="w-3.5 h-3.5 transition-transform duration-200" id="icon-dd1"></i>
+                    </button>
+                    <div class="dropdown-menu absolute left-0 top-full mt-2 w-32 bg-white border border-slate-200 rounded-lg shadow-lg opacity-0 invisible transform -translate-y-2 py-1" id="menu-dd1">
+                        <a href="index.html" class="block px-4 py-2 text-slate-600 hover:bg-slate-50 hover:text-navy transition-colors">홈</a>
+                        <a href="Menu_1.html" class="block px-4 py-2 text-slate-600 hover:bg-slate-50 hover:text-navy transition-colors">기관소개</a>
+                        <a href="Menu_2.html" class="block px-4 py-2 text-navy font-semibold bg-slate-50 transition-colors">비즈니스</a>
+                        
+                        
+                    </div>
+                </div>
+                
+                <span class="text-slate-300">/</span>
+                
+                <div class="relative group" id="dd2-wrap">
+                    <button class="flex items-center gap-1 hover:text-navy transition-colors text-navy font-semibold focus:outline-none" id="btn-dd2">
+                        검사지 및 교구재 <i data-lucide="chevron-down" class="w-3.5 h-3.5 transition-transform duration-200" id="icon-dd2"></i>
+                    </button>
+                    <div class="dropdown-menu absolute left-0 top-full mt-2 w-44 bg-white border border-slate-200 rounded-lg shadow-lg opacity-0 invisible transform -translate-y-2 py-1" id="menu-dd2">
+                        <a href="Menu_2_1.html" class="block px-4 py-2 text-slate-600 hover:bg-slate-50 hover:text-navy transition-colors">단체교육 상세</a>
+                        <a href="Menu_2_2.html" class="block px-4 py-2 text-slate-600 hover:bg-slate-50 hover:text-navy transition-colors">자격증 및 강사과정</a>
+                        <a href="#" class="block px-4 py-2 text-navy font-semibold bg-slate-50 transition-colors">검사지 및 교구재</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Hero 타이틀 -->
+            <div class="max-w-4xl relative z-20">
+                <h2 class="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.2] mb-8 break-keep">
+                    <span class="block text-fill-anim line-1 pb-2">검사지 및 교구재</span>
+                    <span class="block text-fill-anim line-2">가장 중요한 것을 먼저 이해하는 것</span>
+                </h2>
+                
+                <div id="hero-subtext" class="opacity-0 translate-y-4 text-lg md:text-xl text-slate-600 font-light leading-relaxed break-keep max-w-2xl border-l-2 border-teal pl-4">
+                    교육원이 개발 및 특허 등록한 다면적 자기이해 검사지와 감정 교구재를 통해, 집단 내 역학을 관찰하고 개인의 정체성을 맞춤형으로 설계합니다.
+                </div>
+            </div>
+        </div>
+        
+        <div class="absolute right-0 top-0 w-1/3 h-full bg-gradient-to-l from-slate-50 to-transparent pointer-events-none z-0"></div>
+    </section>
+
+    <!-- 검사지 & 교구재 상세 정보 탭 영역 -->
+    <section class="py-24 md:py-32 px-6 bg-slatebg relative">
+        
+        <!-- 섹션 헤더 추가 -->
+        <div class="max-w-4xl mx-auto mb-16 reveal-up" id="tab-section-header">
+            <h2 class="text-3xl md:text-4xl font-bold text-navy break-keep border-l-4 border-teal pl-4 leading-snug">
+                검사지 및 교구재 상세 안내
+            </h2>
+            <p class="mt-4 text-slate-500 text-sm md:text-base break-keep pl-5 max-w-2xl leading-relaxed">
+                교육원 특허 진단 도구와 전문 정서 교구재의 구성 정보를 탭별로 상세히 확인하실 수 있습니다.
+            </p>
+        </div>
+
+        <div class="max-w-4xl mx-auto reveal-up">
+            <div class="bg-white rounded-xl border border-slate-200 p-8 md:p-12 shadow-sm">
+                
+                <!-- 탭 리더 -->
+                <div class="flex items-center gap-6 border-b border-slate-200 mb-8 overflow-x-auto whitespace-nowrap hide-scrollbar">
+                    <button class="tab-btn pb-3 text-teal font-bold border-b-2 border-teal transition-colors text-sm md:text-base focus:outline-none" data-tab="tab-1">검사지</button>
+                    <button class="tab-btn pb-3 text-slate-500 hover:text-navy border-b-2 border-transparent transition-colors text-sm md:text-base focus:outline-none" data-tab="tab-2">교구재</button>
+                    <button class="tab-btn pb-3 text-slate-500 hover:text-navy border-b-2 border-transparent transition-colors text-sm md:text-base focus:outline-none" data-tab="tab-3">수료증</button>
+                </div>
+                
+                <!-- 탭 콘텐츠 내용물 -->
+                <div class="relative min-h-[300px]">
+                    
+                    <!-- Tab 01: 검사지 -->
+                    <div id="tab-1" class="tab-content transition-opacity duration-300 opacity-100 block">
+                        <h3 class="text-navy text-2xl font-bold break-keep">다면적 자기이해 검사지</h3>
+                        <div class="w-12 h-1 bg-teal my-5"></div>
+                        <p class="text-slate-600 mb-10 leading-relaxed break-keep text-sm md:text-base">
+                            한국자기이해교육원이 자체 개발하고 특허 등록을 완료한 다면적 자기이해 진단 도구는 개인의 기질적 특성, 정서적 패턴, 그리고 집단 내 사회적 역동성을 정밀하게 측정 및 분석합니다.
+                        </p>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                            
+                            <button class="bg-white rounded-xl border border-slate-200 p-6 shadow-sm hover:shadow-md hover:border-teal/50 transition-all text-left flex flex-col justify-between group focus:outline-none focus:ring-2 focus:ring-teal/50">
+                                <div>
+                                    <h4 class="text-navy font-bold text-base md:text-lg mb-2 group-hover:text-teal transition-colors break-keep">전문가용 다면적 분석 검사지</h4>
+                                    <p class="text-slate-500 text-xs md:text-sm break-keep leading-relaxed">상담사 및 전문 강사가 피상담자의 심층 기질과 정서 반응 패턴을 체계적으로 측정하는 진단지</p>
+                                </div>
+                                <div class="mt-6 flex justify-end">
+                                    <div class="w-8 h-8 rounded-full bg-slate-50 group-hover:bg-teal/10 flex items-center justify-center transition-colors">
+                                        <i data-lucide="arrow-right" class="w-4 h-4 text-slate-400 group-hover:text-teal transition-colors"></i>
+                                    </div>
+                                </div>
+                            </button>
+
+                            <button class="bg-white rounded-xl border border-slate-200 p-6 shadow-sm hover:shadow-md hover:border-teal/50 transition-all text-left flex flex-col justify-between group focus:outline-none focus:ring-2 focus:ring-teal/50">
+                                <div>
+                                    <h4 class="text-navy font-bold text-base md:text-lg mb-2 group-hover:text-teal transition-colors break-keep">기업형 집단 진단 워크북</h4>
+                                    <p class="text-slate-500 text-xs md:text-sm break-keep leading-relaxed">기업 HRD 및 조직 진단 전용으로, 구성원의 역량 성향 분석과 조직 내 관계 역학을 시각화하는 워크북</p>
+                                </div>
+                                <div class="mt-6 flex justify-end">
+                                    <div class="w-8 h-8 rounded-full bg-slate-50 group-hover:bg-teal/10 flex items-center justify-center transition-colors">
+                                        <i data-lucide="arrow-right" class="w-4 h-4 text-slate-400 group-hover:text-teal transition-colors"></i>
+                                    </div>
+                                </div>
+                            </button>
+
+                            <button class="bg-white rounded-xl border border-slate-200 p-6 shadow-sm hover:shadow-md hover:border-teal/50 transition-all text-left flex flex-col justify-between group focus:outline-none focus:ring-2 focus:ring-teal/50">
+                                <div>
+                                    <h4 class="text-navy font-bold text-base md:text-lg mb-2 group-hover:text-teal transition-colors break-keep">청년 진로 정체성 탐색지</h4>
+                                    <p class="text-slate-500 text-xs md:text-sm break-keep leading-relaxed">대학생 및 청년층의 진로 가치관 정리, 직무 적합도 진단, 자아정체성 설계를 돕는 검사지</p>
+                                </div>
+                                <div class="mt-6 flex justify-end">
+                                    <div class="w-8 h-8 rounded-full bg-slate-50 group-hover:bg-teal/10 flex items-center justify-center transition-colors">
+                                        <i data-lucide="arrow-right" class="w-4 h-4 text-slate-400 group-hover:text-teal transition-colors"></i>
+                                    </div>
+                                </div>
+                            </button>
+
+                        </div>
+                    </div>
+
+                    <!-- Tab 02: 교구재 -->
+                    <div id="tab-2" class="tab-content transition-opacity duration-300 opacity-0 hidden">
+                        <h3 class="text-navy text-2xl font-bold break-keep">감정 코칭 &amp; 힐링 교구재</h3>
+                        <div class="w-12 h-1 bg-teal my-5"></div>
+                        <p class="text-slate-600 mb-10 leading-relaxed break-keep text-sm md:text-base">
+                            교육 현장에서 즉시 적용 가능한 감정·정서 코칭 교구재와 카드 키트는 참여자의 내면을 시각화하고, 집단 내 공감대 형성 및 활발한 상호작용을 촉진합니다.
+                        </p>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                            
+                            <button class="bg-white rounded-xl border border-slate-200 p-6 shadow-sm hover:shadow-md hover:border-teal/50 transition-all text-left flex flex-col justify-between group focus:outline-none focus:ring-2 focus:ring-teal/50">
+                                <div>
+                                    <h4 class="text-navy font-bold text-base md:text-lg mb-2 group-hover:text-teal transition-colors break-keep">감정 분류 카드덱 (EC-Deck)</h4>
+                                    <p class="text-slate-500 text-xs md:text-sm break-keep leading-relaxed">기초 감정 48종 및 복합 감정 24종을 직관적으로 시각화하여 감정 인지와 표현을 돕는 코칭 카드 세트</p>
+                                </div>
+                                <div class="mt-6 flex justify-end">
+                                    <div class="w-8 h-8 rounded-full bg-slate-50 group-hover:bg-teal/10 flex items-center justify-center transition-colors">
+                                        <i data-lucide="arrow-right" class="w-4 h-4 text-slate-400 group-hover:text-teal transition-colors"></i>
+                                    </div>
+                                </div>
+                            </button>
+
+                            <button class="bg-white rounded-xl border border-slate-200 p-6 shadow-sm hover:shadow-md hover:border-teal/50 transition-all text-left flex flex-col justify-between group focus:outline-none focus:ring-2 focus:ring-teal/50">
+                                <div>
+                                    <h4 class="text-navy font-bold text-base md:text-lg mb-2 group-hover:text-teal transition-colors break-keep">집단 역학 보드게임 키트</h4>
+                                    <p class="text-slate-500 text-xs md:text-sm break-keep leading-relaxed">조직 내 역할 분담과 갈등 관리 유형을 플레이를 통해 체험하고 학습하는 대인관계 교육용 보드게임</p>
+                                </div>
+                                <div class="mt-6 flex justify-end">
+                                    <div class="w-8 h-8 rounded-full bg-slate-50 group-hover:bg-teal/10 flex items-center justify-center transition-colors">
+                                        <i data-lucide="arrow-right" class="w-4 h-4 text-slate-400 group-hover:text-teal transition-colors"></i>
+                                    </div>
+                                </div>
+                            </button>
+
+                            <button class="bg-white rounded-xl border border-slate-200 p-6 shadow-sm hover:shadow-md hover:border-teal/50 transition-all text-left flex flex-col justify-between group focus:outline-none focus:ring-2 focus:ring-teal/50">
+                                <div>
+                                    <h4 class="text-navy font-bold text-base md:text-lg mb-2 group-hover:text-teal transition-colors break-keep">오프라인 워크숍 실습 툴킷</h4>
+                                    <p class="text-slate-500 text-xs md:text-sm break-keep leading-relaxed">출강 및 현장 교육에 최적화된 주제별 워크북, 실습 포스터, 대형 플립차트로 구성된 현장용 툴킷</p>
+                                </div>
+                                <div class="mt-6 flex justify-end">
+                                    <div class="w-8 h-8 rounded-full bg-slate-50 group-hover:bg-teal/10 flex items-center justify-center transition-colors">
+                                        <i data-lucide="arrow-right" class="w-4 h-4 text-slate-400 group-hover:text-teal transition-colors"></i>
+                                    </div>
+                                </div>
+                            </button>
+
+                        </div>
+                    </div>
+
+                    <!-- Tab 03: 수료증 -->
+                    <div id="tab-3" class="tab-content transition-opacity duration-300 opacity-0 hidden">
+                        <h3 class="text-navy text-2xl font-bold break-keep">수료증 및 자격 인증 시스템</h3>
+                        <div class="w-12 h-1 bg-teal my-5"></div>
+                        <p class="text-slate-600 mb-10 leading-relaxed break-keep text-sm md:text-base">
+                            교육 과정 수료증과 전문 자격증은 참가자의 역량과 기관의 신뢰도를 입증합니다. 기관 맞춤형 인증 시스템으로 교육 성과의 완성도를 높입니다.
+                        </p>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                            
+                            <button class="bg-white rounded-xl border border-slate-200 p-6 shadow-sm hover:shadow-md hover:border-teal/50 transition-all text-left flex flex-col justify-between group focus:outline-none focus:ring-2 focus:ring-teal/50">
+                                <div>
+                                    <h4 class="text-navy font-bold text-base md:text-lg mb-2 group-hover:text-teal transition-colors break-keep">맞춤형 수료증 발급 시스템</h4>
+                                    <p class="text-slate-500 text-xs md:text-sm break-keep leading-relaxed">기관 로고 및 교육 과정 명칭을 맞춤 적용하여 격조를 높인 고품질 수료증 및 발급 서비스</p>
+                                </div>
+                                <div class="mt-6 flex justify-end">
+                                    <div class="w-8 h-8 rounded-full bg-slate-50 group-hover:bg-teal/10 flex items-center justify-center transition-colors">
+                                        <i data-lucide="arrow-right" class="w-4 h-4 text-slate-400 group-hover:text-teal transition-colors"></i>
+                                    </div>
+                                </div>
+                            </button>
+
+                            <button class="bg-white rounded-xl border border-slate-200 p-6 shadow-sm hover:shadow-md hover:border-teal/50 transition-all text-left flex flex-col justify-between group focus:outline-none focus:ring-2 focus:ring-teal/50">
+                                <div>
+                                    <h4 class="text-navy font-bold text-base md:text-lg mb-2 group-hover:text-teal transition-colors break-keep">디지털 자격 배지</h4>
+                                    <p class="text-slate-500 text-xs md:text-sm break-keep leading-relaxed">수료자 전용 QR코드 기반 디지털 자격 인증 배지 발급 및 온라인 프로필 연동 서비스</p>
+                                </div>
+                                <div class="mt-6 flex justify-end">
+                                    <div class="w-8 h-8 rounded-full bg-slate-50 group-hover:bg-teal/10 flex items-center justify-center transition-colors">
+                                        <i data-lucide="arrow-right" class="w-4 h-4 text-slate-400 group-hover:text-teal transition-colors"></i>
+                                    </div>
+                                </div>
+                            </button>
+
+                            <button class="bg-white rounded-xl border border-slate-200 p-6 shadow-sm hover:shadow-md hover:border-teal/50 transition-all text-left flex flex-col justify-between group focus:outline-none focus:ring-2 focus:ring-teal/50">
+                                <div>
+                                    <h4 class="text-navy font-bold text-base md:text-lg mb-2 group-hover:text-teal transition-colors break-keep">우수 강사 인증 배지</h4>
+                                    <p class="text-slate-500 text-xs md:text-sm break-keep leading-relaxed">교육원 공식 파트너 강사 및 우수 과정 수료자를 검증하고 신뢰성을 부여하는 특별 인증 마크</p>
+                                </div>
+                                <div class="mt-6 flex justify-end">
+                                    <div class="w-8 h-8 rounded-full bg-slate-50 group-hover:bg-teal/10 flex items-center justify-center transition-colors">
+                                        <i data-lucide="arrow-right" class="w-4 h-4 text-slate-400 group-hover:text-teal transition-colors"></i>
+                                    </div>
+                                </div>
+                            </button>
+
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 검사지 및 교구재 활용 구조 (row-phase) 섹션 -->
+    <section class="py-24 md:py-32 px-6 bg-white relative border-t border-slate-200/50">
+        <div class="max-w-7xl mx-auto mb-16 reveal-up">
+            <h2 class="text-3xl md:text-4xl font-bold text-navy break-keep border-l-4 border-teal pl-4 leading-snug">
+                검사지 및 교구재 활용 구조
+            </h2>
+            <p class="mt-4 text-slate-500 text-sm md:text-base break-keep pl-5 max-w-2xl leading-relaxed">
+                검사지와 교구재가 실제 교육 현장에서 어떻게 활용되는지, 단계별 구조를 확인하세요.
+            </p>
+        </div>
+
+        <div id="grid-container" class="max-w-7xl mx-auto space-y-4 md:space-y-6">
+            
+            <!-- Row 1 -->
+            <div class="row-phase grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6">
+                <div class="bg-white rounded-xl p-6 md:p-8 border border-slate-200 shadow-sm flex flex-col hover:shadow-md transition-shadow">
+                    <div class="w-12 h-12 rounded-lg bg-slate-100 flex items-center justify-center text-navy mb-5 shrink-0">
+                        <i data-lucide="file-bar-chart" class="w-6 h-6"></i>
+                    </div>
+                    <h4 class="text-navy font-bold text-base md:text-lg mb-3 break-keep">사전 진단 설계</h4>
+                    <p class="text-slate-500 text-sm break-keep leading-relaxed">교육 시작 전, 기관의 핵심 목적에 맞춰 검사지 유형을 선별하고 배포합니다.</p>
+                </div>
+                
+                <div class="bg-white rounded-xl p-6 md:p-8 border border-slate-200 shadow-sm flex flex-col hover:shadow-md transition-shadow">
+                    <div class="w-12 h-12 rounded-lg bg-slate-100 flex items-center justify-center text-navy mb-5 shrink-0">
+                        <i data-lucide="users" class="w-6 h-6"></i>
+                    </div>
+                    <h4 class="text-navy font-bold text-base md:text-lg mb-3 break-keep">집단 역학 분석</h4>
+                    <p class="text-slate-500 text-sm break-keep leading-relaxed">수집된 데이터를 기반으로 집단 내 성향 분포 및 역학 구조를 분석합니다.</p>
+                </div>
+
+                <div class="bg-white rounded-xl p-6 md:p-8 border border-slate-200 shadow-sm flex flex-col hover:shadow-md transition-shadow">
+                    <div class="w-12 h-12 rounded-lg bg-slate-100 flex items-center justify-center text-navy mb-5 shrink-0">
+                        <i data-lucide="search" class="w-6 h-6"></i>
+                    </div>
+                    <h4 class="text-navy font-bold text-base md:text-lg mb-3 break-keep">맞춤형 교안 연동</h4>
+                    <p class="text-slate-500 text-sm break-keep leading-relaxed">분석 결과에 따라 최적화된 강의 교안과 워크숍 커리큘럼을 자동 매칭합니다.</p>
+                </div>
+            </div>
+
+            <!-- Row 2 -->
+            <div class="row-phase grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6">
+                <div class="bg-white rounded-xl p-6 md:p-8 border border-slate-200 shadow-sm flex flex-col hover:shadow-md transition-shadow">
+                    <div class="w-12 h-12 rounded-lg bg-slate-100 flex items-center justify-center text-navy mb-5 shrink-0">
+                        <i data-lucide="book-open" class="w-6 h-6"></i>
+                    </div>
+                    <h4 class="text-navy font-bold text-base md:text-lg mb-3 break-keep">실전 교구 활용</h4>
+                    <p class="text-slate-500 text-sm break-keep leading-relaxed">현장에서 교구재 키트를 활용해 참여자들의 몰입도와 공감대를 극대화합니다.</p>
+                </div>
+                
+                <div class="bg-white rounded-xl p-6 md:p-8 border border-slate-200 shadow-sm flex flex-col hover:shadow-md transition-shadow">
+                    <div class="w-12 h-12 rounded-lg bg-slate-100 flex items-center justify-center text-navy mb-5 shrink-0">
+                        <i data-lucide="message-circle" class="w-6 h-6"></i>
+                    </div>
+                    <h4 class="text-navy font-bold text-base md:text-lg mb-3 break-keep">피드백 및 소통</h4>
+                    <p class="text-slate-500 text-sm break-keep leading-relaxed">1:1 코칭 및 그룹 퍼실리테이션을 통해 데이터 기반 피드백을 전달합니다.</p>
+                </div>
+
+                <div class="bg-white rounded-xl p-6 md:p-8 border border-slate-200 shadow-sm flex flex-col hover:shadow-md transition-shadow">
+                    <div class="w-12 h-12 rounded-lg bg-slate-100 flex items-center justify-center text-navy mb-5 shrink-0">
+                        <i data-lucide="bar-chart-2" class="w-6 h-6"></i>
+                    </div>
+                    <h4 class="text-navy font-bold text-base md:text-lg mb-3 break-keep">정량적 결과 측정</h4>
+                    <p class="text-slate-500 text-sm break-keep leading-relaxed">교육 전후 데이터를 비교하여 성과를 객관적 수치로 산출하고 보고합니다.</p>
+                </div>
+            </div>
+
+            <!-- Row 3 -->
+            <div class="row-phase grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6">
+                <div class="bg-white rounded-xl p-6 md:p-8 border border-slate-200 shadow-sm flex flex-col hover:shadow-md transition-shadow">
+                    <div class="w-12 h-12 rounded-lg bg-slate-100 flex items-center justify-center text-navy mb-5 shrink-0">
+                        <i data-lucide="award" class="w-6 h-6"></i>
+                    </div>
+                    <h4 class="text-navy font-bold text-base md:text-lg mb-3 break-keep">수료증 발행</h4>
+                    <p class="text-slate-500 text-sm break-keep leading-relaxed">수료자에게 기관 맞춤형 디자인의 공식 수료증을 발급하여 성취감을 부여합니다.</p>
+                </div>
+                
+                <div class="bg-white rounded-xl p-6 md:p-8 border border-slate-200 shadow-sm flex flex-col hover:shadow-md transition-shadow">
+                    <div class="w-12 h-12 rounded-lg bg-slate-100 flex items-center justify-center text-navy mb-5 shrink-0">
+                        <i data-lucide="shield-check" class="w-6 h-6"></i>
+                    </div>
+                    <h4 class="text-navy font-bold text-base md:text-lg mb-3 break-keep">자격 인증 연동</h4>
+                    <p class="text-slate-500 text-sm break-keep leading-relaxed">우수 수료자에게 공식 자격 뱃지 및 디지털 인증 프로필을 연동합니다.</p>
+                </div>
+
+                <div class="bg-white rounded-xl p-6 md:p-8 border border-slate-200 shadow-sm flex flex-col hover:shadow-md transition-shadow">
+                    <div class="w-12 h-12 rounded-lg bg-slate-100 flex items-center justify-center text-navy mb-5 shrink-0">
+                        <i data-lucide="trending-up" class="w-6 h-6"></i>
+                    </div>
+                    <h4 class="text-navy font-bold text-base md:text-lg mb-3 break-keep">장기 추적 관리</h4>
+                    <p class="text-slate-500 text-sm break-keep leading-relaxed">수료 후에도 참여자의 변화 곡선을 추적하여 장기적 성과 데이터를 축적합니다.</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- FAQ 섹션 -->
+    <section class="bg-slatebg py-24 md:py-32 px-6 border-t border-slate-200">
+        <div class="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-12 lg:gap-16 items-start">
+            
+            <div class="md:col-span-4 md:sticky md:top-32 reveal-up">
+                <span class="text-teal font-bold text-sm tracking-widest block mb-4">FAQ VERIFICATION</span>
+                <h2 class="text-3xl md:text-4xl font-bold text-navy leading-tight break-keep">
+                    의뢰 전,<br>확인해보세요
+                </h2>
+                <div class="mt-6 w-12 h-1 bg-navy"></div>
+                <p class="mt-6 text-slate-500 text-sm break-keep pr-4 leading-relaxed">
+                    검사지 및 교구재 구매 및 활용과 관련하여 가장 자주 묻는 질문들을 모았습니다.
+                </p>
+            </div>
+
+            <div class="md:col-span-8 space-y-4 reveal-up" style="transition-delay: 200ms;">
+                
+                <!-- FAQ Item 01 -->
+                <div class="faq-item bg-white border border-slate-200 rounded-xl overflow-hidden shadow-sm transition-shadow hover:shadow-md">
+                    <button class="w-full px-6 py-6 text-left flex justify-between items-center bg-white z-10 relative focus:outline-none">
+                        <span class="font-bold text-navy text-base md:text-lg pr-8 break-keep">검사지는 구매 후 라이선스 기간이 있나요?</span>
+                        <div class="acc-icon-wrap shrink-0">
+                            <div class="acc-line-h"></div>
+                            <div class="acc-line-v"></div>
+                        </div>
+                    </button>
+                    <div class="faq-content max-h-0 opacity-0 overflow-hidden transition-all duration-500 ease-in-out bg-slate-50">
+                        <div class="px-6 pb-6 text-slate-600 text-sm md:text-base leading-relaxed border-t border-slate-100 pt-4 break-keep">
+                            네, 모든 검사지는 기관 라이선스 기준으로 1년 단위 계약이 기본이며, 연장 시 추가 비용 혜택이 적용됩니다. 대학 및 공공기관은 다년 협약 시 특별 할인율이 제공됩니다.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FAQ Item 02 -->
+                <div class="faq-item bg-white border border-slate-200 rounded-xl overflow-hidden shadow-sm transition-shadow hover:shadow-md">
+                    <button class="w-full px-6 py-6 text-left flex justify-between items-center bg-white z-10 relative focus:outline-none">
+                        <span class="font-bold text-navy text-base md:text-lg pr-8 break-keep">교구재 키트는 한 세트당 몇 명까지 사용 가능한가요?</span>
+                        <div class="acc-icon-wrap shrink-0">
+                            <div class="acc-line-h"></div>
+                            <div class="acc-line-v"></div>
+                        </div>
+                    </button>
+                    <div class="faq-content max-h-0 opacity-0 overflow-hidden transition-all duration-500 ease-in-out bg-slate-50">
+                        <div class="px-6 pb-6 text-slate-600 text-sm md:text-base leading-relaxed border-t border-slate-100 pt-4 break-keep">
+                            감정 코칭 카드덱 1세트는 1인~5인 소그룹 워크숍에 최적화되어 있으며, 집단 역학 보드게임은 4인~8인까지 사용 가능합니다. 대규모 인원 시에는 추가 세트 병행 구매를 권장드립니다.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FAQ Item 03 -->
+                <div class="faq-item bg-white border border-slate-200 rounded-xl overflow-hidden shadow-sm transition-shadow hover:shadow-md">
+                    <button class="w-full px-6 py-6 text-left flex justify-between items-center bg-white z-10 relative focus:outline-none">
+                        <span class="font-bold text-navy text-base md:text-lg pr-8 break-keep">검사지와 교구재 구매 시, 활용 교육도 함께 제공되나요?</span>
+                        <div class="acc-icon-wrap shrink-0">
+                            <div class="acc-line-h"></div>
+                            <div class="acc-line-v"></div>
+                        </div>
+                    </button>
+                    <div class="faq-content max-h-0 opacity-0 overflow-hidden transition-all duration-500 ease-in-out bg-slate-50">
+                        <div class="px-6 pb-6 text-slate-600 text-sm md:text-base leading-relaxed border-t border-slate-100 pt-4 break-keep">
+                            기본 매뉴얼 가이드라인 북이 동봉되나, 최적의 교구 설계와 실전 퍼실리테이션 역량을 위해 본 원의 '교구재 지도 전문가' 자격 취득 또는 단체 HR 워크숍 연계를 권장드립니다.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FAQ Item 04 -->
+                <div class="faq-item bg-white border border-slate-200 rounded-xl overflow-hidden shadow-sm transition-shadow hover:shadow-md">
+                    <button class="w-full px-6 py-6 text-left flex justify-between items-center bg-white z-10 relative focus:outline-none">
+                        <span class="font-bold text-navy text-base md:text-lg pr-8 break-keep">해외 배송이나 영문/다국어 버전 검사지도 있나요?</span>
+                        <div class="acc-icon-wrap shrink-0">
+                            <div class="acc-line-h"></div>
+                            <div class="acc-line-v"></div>
+                        </div>
+                    </button>
+                    <div class="faq-content max-h-0 opacity-0 overflow-hidden transition-all duration-500 ease-in-out bg-slate-50">
+                        <div class="px-6 pb-6 text-slate-600 text-sm md:text-base leading-relaxed border-t border-slate-100 pt-4 break-keep">
+                            현재 다면적 기질 검사지는 영문(English) 및 중문(Chinese) 버전 진단 도구를 온라인 PDF 형태로 우선 매칭 제공 중입니다. 해외 배송 교구재는 우체국 EMS를 통해 발송 가능합니다.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FAQ Item 05 -->
+                <div class="faq-item bg-white border border-slate-200 rounded-xl overflow-hidden shadow-sm transition-shadow hover:shadow-md">
+                    <button class="w-full px-6 py-6 text-left flex justify-between items-center bg-white z-10 relative focus:outline-none">
+                        <span class="font-bold text-navy text-base md:text-lg pr-8 break-keep">대량 주문 시 추가 할인이 적용되나요?</span>
+                        <div class="acc-icon-wrap shrink-0">
+                            <div class="acc-line-h"></div>
+                            <div class="acc-line-v"></div>
+                        </div>
+                    </button>
+                    <div class="faq-content max-h-0 opacity-0 overflow-hidden transition-all duration-500 ease-in-out bg-slate-50">
+                        <div class="px-6 pb-6 text-slate-600 text-sm md:text-base leading-relaxed border-t border-slate-100 pt-4 break-keep">
+                            네, 그렇습니다. 50세트 이상 단체 납품 시 공급 수량 구간별 라이선스 인하 혜택이 적용되며, 담당 연구원 채널을 통해 자세한 단가 산정 서류를 송부해 드립니다.
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 하단 이메일 문의 접수 폼 -->
+    <section class="py-24 px-6 bg-white relative border-t border-slate-200">
+        <div class="max-w-4xl mx-auto">
+            <div class="bg-slatebg rounded-2xl shadow-sm border border-slate-200/60 p-8 md:p-12 reveal-up">
+                
+                <div class="text-center mb-10">
+                    <h3 class="text-2xl md:text-3xl font-bold text-navy break-keep">연락처를 남겨주시면 빠른 시일 내로 확인 후 연락드리겠습니다.</h3>
+                </div>
+
+                <form id="consultation-form" class="space-y-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        
+                        <div class="col-span-1">
+                            <label for="frm-name" class="block text-sm font-medium text-slate-500 mb-2">이름</label>
+                            <input type="text" id="frm-name" required class="w-full bg-white border border-slate-200 text-slate-900 rounded-lg focus:ring-4 focus:ring-teal/20 focus:border-teal block p-3.5 transition-colors outline-none" placeholder="임창현">
+                        </div>
+
+                        <div class="col-span-1">
+                            <label for="frm-phone" class="block text-sm font-medium text-slate-500 mb-2">연락처</label>
+                            <input type="tel" id="frm-phone" required class="w-full bg-white border border-slate-200 text-slate-900 rounded-lg focus:ring-4 focus:ring-teal/20 focus:border-teal block p-3.5 transition-colors outline-none" placeholder="010-1234-5678">
+                        </div>
+
+                        <div class="col-span-1 md:col-span-2">
+                            <label for="frm-email" class="block text-sm font-medium text-slate-500 mb-2">이메일</label>
+                            <input type="email" id="frm-email" required class="w-full bg-white border border-slate-200 text-slate-900 rounded-lg focus:ring-4 focus:ring-teal/20 focus:border-teal block p-3.5 transition-colors outline-none" placeholder="example@ksui.co.kr">
+                        </div>
+
+                        <div class="col-span-1 md:col-span-2">
+                            <label for="frm-message" class="block text-sm font-medium text-slate-500 mb-2">문의내용</label>
+                            <textarea id="frm-message" rows="5" required class="w-full bg-white border border-slate-200 text-slate-900 rounded-lg focus:ring-4 focus:ring-teal/20 focus:border-teal block p-3.5 transition-colors outline-none resize-none" placeholder="문의하실 내용을 상세히 적어주세요."></textarea>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-col md:flex-row justify-between items-center gap-6 mt-8 pt-6 border-t border-slate-100">
+                        <div class="flex items-center w-full md:w-auto">
+                            <input id="frm-consent" type="checkbox" required class="w-4 h-4 text-teal bg-white border-slate-300 rounded focus:ring-teal focus:ring-2 cursor-pointer">
+                            <label for="frm-consent" class="ml-2 text-sm font-medium text-slate-600 cursor-pointer">개인정보 수집 및 이용에 동의합니다.</label>
+                            <button type="button" id="btn-privacy-detail" class="ml-2 text-sm text-teal hover:text-teal-600 underline underline-offset-2 shrink-0 focus:outline-none">[자세히보기]</button>
+                        </div>
+                        
+                        <button type="submit" class="w-full md:w-auto text-white bg-navy hover:bg-navy-dark focus:ring-4 focus:ring-navy/30 font-medium rounded-lg text-base px-8 py-3.5 text-center transition-colors shadow-sm focus:outline-none">
+                            문의 접수하기
+                        </button>
+                    </div>
+                </form>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 개인정보 처리방침 모달 -->
+    <div id="privacy-modal" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+        <div id="privacy-modal-card" class="bg-white rounded-2xl shadow-2xl p-6 md:p-8 max-w-xl w-full relative">
+            <button type="button" id="close-privacy-btn" class="absolute top-4 right-4 text-slate-400 hover:text-slate-600 focus:outline-none">
+                <i data-lucide="x" class="w-6 h-6"></i>
+            </button>
+            
+            <h3 class="text-xl font-bold text-navy mb-4">개인정보 수집 및 이용 동의</h3>
+            
+            <div class="text-slate-600 text-sm leading-relaxed overflow-y-auto max-h-[50vh] pr-2 space-y-4 text-left border-y border-slate-100 py-4">
+                <p>한국자기이해교육원(이하 '교육원')은 고객 문의 응대 및 서비스 제공을 위해 아래와 같이 개인정보를 수집 및 이용합니다.</p>
+                <div>
+                    <h4 class="font-bold text-slate-800 mb-1">1. 수집하는 개인정보 항목</h4>
+                    <p>수집 항목: 성명, 연락처(전화번호), 이메일 주소, 소속 기관명, 문의 내용</p>
+                </div>
+                <div>
+                    <h4 class="font-bold text-slate-800 mb-1">2. 개인정보의 수집 및 이용 목적</h4>
+                    <p>목적: 문의 사항 확인, 답변 전달 및 상담 진행을 위한 의사소통 경로 확보</p>
+                </div>
+                <div>
+                    <h4 class="font-bold text-slate-800 mb-1">3. 개인정보의 보유 및 이용 기간</h4>
+                    <p>목적: 법령에 따른 보존 기간 또는 목적 달성 후 지체 없이 파기 (최대 1년 보존)</p>
+                </div>
+                <div>
+                    <h4 class="font-bold text-slate-800 mb-1">4. 동의 거부 권리 및 불이익</h4>
+                    <p>고객님은 개인정보 수집 및 이용 동의를 거부할 권리가 있습니다. 단, 동의하지 않으실 경우 상담 서비스 접수 및 이용이 제한됩니다.</p>
+                </div>
+            </div>
+            
+            <div class="mt-6 flex justify-end">
+                <button type="button" id="confirm-privacy-btn" class="w-full sm:w-auto bg-teal hover:bg-teal-600 text-white px-6 py-2.5 rounded-lg text-sm font-medium transition-colors shadow-sm focus:outline-none">
+                    확인
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 문의 접수 완료 성공 모달 -->
+    <div id="success-modal" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+        <div id="modal-card" class="bg-white rounded-2xl shadow-2xl p-8 md:p-10 max-w-md w-full text-center relative">
+            <div class="mx-auto flex items-center justify-center h-16 w-16 rounded-full bg-teal/10 mb-6">
+                <i data-lucide="check-circle" class="w-8 h-8 text-teal"></i>
+            </div>
+            <h4 class="text-xl font-bold text-navy mb-3 break-keep">접수 완료</h4>
+            <p class="text-slate-600 leading-relaxed text-sm md:text-base break-keep mb-8">
+                문의 접수가 완료되었습니다.<br>담당 연구원이 확인 후 신속하게 답변드리겠습니다. 감사합니다.
+            </p>
+            <button id="close-modal-btn" type="button" class="w-full text-white bg-navy hover:bg-navy-dark focus:ring-4 focus:ring-navy/30 font-medium rounded-lg text-base px-5 py-3 transition-colors focus:outline-none">
+                확인
+            </button>
+        </div>
+    </div>
+
+    <!-- 푸터 -->
+    <footer class="bg-[#0F172A] pt-16 pb-8 border-t-4 border-teal relative overflow-hidden">
+        <i data-lucide="book-open-check"
+            class="absolute -right-12 -bottom-12 w-64 h-64 text-slate-800/50 rotate-12 pointer-events-none"></i>
+
+        <div class="max-w-7xl mx-auto px-6 relative z-10">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
+
+                <div class="lg:col-span-2">
+                    <div class="flex items-center gap-2 mb-6">
+                        <img src="images/logo_w.png" alt="한국자기이해교육원 로고" class="h-8 object-contain">
+                        <span class="text-white font-bold text-xl tracking-tight">한국자기이해교육원</span>
+                    </div>
+                    <p class="text-slate-400 text-sm leading-relaxed mb-6 max-w-sm">
+                        과학적 성향 검사를 통한 자기 정체성 확립, 전문가 양성 및 공공 교육의 표준을 제시합니다.
+                    </p>
+                </div>
+
+                <div class="col-span-1 lg:col-span-2 grid grid-cols-2 gap-8 text-sm text-slate-400">
+                    <div>
+                        <h4
+                            class="text-white font-semibold mb-4 text-xs tracking-widest uppercase border-b border-slate-700 pb-2 inline-block">
+                            NAVIGATION</h4>
+                        <ul class="space-y-2.5 font-light">
+                            <li><a href="Menu_1.html" class="hover:text-white transition-colors flex items-center gap-2"><i data-lucide="chevron-right" class="w-3.5 h-3.5 text-teal-400"></i>기관소개</a></li>
+                            <li><a href="Menu_2.html" class="hover:text-white transition-colors flex items-center gap-2"><i data-lucide="chevron-right" class="w-3.5 h-3.5 text-teal-400"></i>비즈니스</a></li>
+                            
+                            
+                        </ul>
+                    </div>
+                    <div>
+                        <h4
+                            class="text-white font-semibold mb-4 text-xs tracking-widest uppercase border-b border-slate-700 pb-2 inline-block">
+                            SERVICES</h4>
+                        <ul class="space-y-2.5 font-light">
+                            <li><a href="Menu_2_1.html" class="hover:text-white transition-colors flex items-center gap-2"><i data-lucide="chevron-right" class="w-3.5 h-3.5 text-teal-400"></i>성향분석 및 교육</a></li>
+                            <li><a href="Menu_2_2.html" class="hover:text-white transition-colors flex items-center gap-2"><i data-lucide="chevron-right" class="w-3.5 h-3.5 text-teal-400"></i>자격증 과정</a></li>
+                            <li><a href="Menu_2_3.html" class="hover:text-white transition-colors flex items-center gap-2"><i data-lucide="chevron-right" class="w-3.5 h-3.5 text-teal-400"></i>기업 컨설팅</a></li>
+                            <li><button class="modal-trigger text-left hover:text-white transition-colors flex items-center gap-2 cursor-pointer" data-target="modal-contact"><i data-lucide="chevron-right" class="w-3.5 h-3.5 text-teal-400"></i>온라인 문의</button></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div
+                class="border-t border-slate-800 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-slate-500">
+                <p>© 2026 한국자기이해교육원 KSUI. All rights reserved.</p>
+                <div class="flex gap-6">
+                    <a href="#" class="hover:text-white transition-colors">이용약관</a>
+                    <a href="#" class="hover:text-white transition-colors font-semibold">개인정보처리방침</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 카드 상세 정보 모달 -->
+    <div id="card-detail-modal" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+        <div id="card-detail-card" class="bg-white rounded-2xl shadow-2xl p-6 md:p-8 max-w-xl w-full relative">
+            <!-- X Close Button -->
+            <button type="button" id="close-card-detail-btn" class="absolute top-4 right-4 text-slate-400 hover:text-slate-600 focus:outline-none">
+                <i data-lucide="x" class="w-6 h-6"></i>
+            </button>
+            
+            <h3 id="card-detail-title" class="text-xl md:text-2xl font-bold text-navy mb-4 keep-all">카드 제목</h3>
+            
+            <div class="text-slate-600 text-sm md:text-base leading-relaxed keep-all border-t border-slate-100 pt-4" id="card-detail-desc">
+                상세 설명 텍스트
+            </div>
+            
+            <div class="mt-6 flex justify-end">
+                <button type="button" id="confirm-card-detail-btn" class="w-full sm:w-auto bg-teal hover:bg-teal-600 text-white px-6 py-2.5 rounded-lg text-sm font-medium transition-colors shadow-sm focus:outline-none">
+                    닫기
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 문의하기 팝업 모달 -->
+    <div id="modal-contact"
+        class="modal-overlay fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4"
+        style="opacity: 0; visibility: hidden; transition: opacity 0.3s ease, visibility 0.3s ease;">
+        <div class="modal-card bg-white rounded-2xl max-w-lg w-full max-h-[90vh] overflow-y-auto shadow-2xl p-8 relative">
+            <button
+                class="modal-close absolute right-4 top-4 w-10 h-10 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-500 hover:text-navy transition font-bold text-xl">
+                &times;
+            </button>
+            <div class="mb-8">
+                <h3 class="text-2xl font-bold text-navy mb-2">문의 접수</h3>
+                <p class="text-slate-500 text-sm break-keep">기관명, 이름, 이메일, 상담 의뢰 내용을 작성해 주세요.</p>
+            </div>
+            <form class="space-y-4 text-left"
+                onsubmit="event.preventDefault(); this.closest('.modal-overlay').classList.remove('show'); document.body.style.overflow = ''; alert('문의가 성공적으로 접수되었습니다.');">
+                <div>
+                    <label class="block text-sm font-medium text-slate-700 mb-1">기관명</label>
+                    <input type="text" required
+                        class="w-full border border-slate-200 rounded-lg p-3 focus:outline-none focus:border-teal focus:ring-2 focus:ring-teal/20 transition text-sm">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-slate-700 mb-1">이름</label>
+                    <input type="text" required
+                        class="w-full border border-slate-200 rounded-lg p-3 focus:outline-none focus:border-teal focus:ring-2 focus:ring-teal/20 transition text-sm">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-slate-700 mb-1">이메일</label>
+                    <input type="email" required
+                        class="w-full border border-slate-200 rounded-lg p-3 focus:outline-none focus:border-teal focus:ring-2 focus:ring-teal/20 transition text-sm">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-slate-700 mb-1">상담 의뢰 내용</label>
+                    <textarea required rows="4"
+                        class="w-full border border-slate-200 rounded-lg p-3 focus:outline-none focus:border-teal focus:ring-2 focus:ring-teal/20 transition text-sm resize-none"></textarea>
+                </div>
+                <button type="submit"
+                    class="w-full bg-navy text-white px-8 py-3 rounded-lg font-semibold hover:bg-navy-dark transition shadow-sm mt-4">
+                    제출하기
+                </button>
+            </form>
+        </div>
+    </div>
+
+</body>
+
+</html>

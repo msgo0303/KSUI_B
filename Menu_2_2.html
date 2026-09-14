@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="ko" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>강사 양성 및 자격증 교육 | 한국자기이해교육원</title>
+
+    <!-- Pretendard Font -->
+    <link rel="stylesheet" as="style" crossorigin=""
+        href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Tailwind Config -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        navy: { DEFAULT: '#1E3A8A', dark: '#0F172A' },
+                        teal: { DEFAULT: '#0F766E', light: '#14B8A6' },
+                        slatebg: '#F8FAFC',
+                    },
+                    fontFamily: {
+                        sans: ['Pretendard', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- 외부 분리 CSS 파일 연결 -->
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- 외부 분리 JavaScript 파일 연결 (defer) -->
+    <script src="script.js" defer></script>
+</head>
+
+<body class="bg-white text-slate-900 font-sans antialiased overflow-x-hidden selection:bg-teal selection:text-white">
+
+    <!-- 상단 반응형 통합 내비게이션 바 -->
+    <nav class="fixed w-full z-50 top-0 bg-white shadow-sm py-1 transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center relative z-50" id="nav-container">
+            
+            <!-- 좌측 로고 영역 (div 구조 변경 적용) -->
+            <div class="flex items-center gap-3 cursor-pointer" onclick="location.href='index.html'">
+                <img src="images/logo.png" alt="한국자기이해교육원 로고" class="h-8 object-contain" id="nav-logo-box">
+                <span class="text-navy font-semibold tracking-tight text-lg transition-colors" id="nav-brand">한국자기이해교육원</span>
+            </div>
+            
+            <!-- 우측 PC 버전 링크 -->
+            <div class="hidden md:flex gap-8 items-center">
+                <a href="Menu_1.html" class="nav-link text-slate-600 hover:text-navy text-sm font-medium transition-colors">기관소개</a>
+                <a href="Menu_2.html" class="nav-link text-navy font-bold text-sm transition-colors border-b-2 border-navy pb-0.5">비즈니스</a>
+                
+                
+                <button
+                    class="modal-trigger bg-teal text-white px-5 py-2 rounded-md text-sm font-medium hover:bg-teal-600 transition-colors shadow-sm cursor-pointer"
+                    data-target="modal-contact">문의하기</button>
+            </div>
+
+            <!-- 모바일 햄버거 메뉴 버튼 -->
+            <button class="block md:hidden text-slate-600 hover:text-navy focus:outline-none transition-colors" id="mobile-menu-btn">
+                <i data-lucide="menu" class="w-6 h-6"></i>
+            </button>
+        </div>
+
+        <!-- 모바일 드로어 영역 -->
+        <div id="mobile-drawer" class="absolute top-full left-0 w-full bg-white shadow-md overflow-hidden transition-all duration-300 ease-in-out flex flex-col md:hidden" style="height: 0px; opacity: 0;">
+            <div class="py-6 px-6 flex flex-col gap-5 border-t border-slate-100 transition-colors duration-300" id="mobile-drawer-content">
+                <a href="Menu_1.html" class="mobile-link text-slate-600 hover:text-navy text-base font-medium transition-colors py-1">기관소개</a>
+                <a href="Menu_2.html" class="mobile-link text-slate-600 hover:text-navy text-base font-medium transition-colors py-1">비즈니스</a>
+                
+                
+                <button
+                    class="modal-trigger text-slate-600 hover:text-navy text-base font-medium transition-colors py-1 text-left w-full cursor-pointer"
+                    data-target="modal-contact"
+                    onclick="toggleMobileMenu()">문의하기</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 히어로 섹션 (Breadcrumbs 포함) -->
+    <section class="pt-32 pb-24 px-6 bg-white relative overflow-hidden min-h-[60vh] flex flex-col justify-center border-b border-slate-100">
+        <div class="max-w-7xl mx-auto w-full relative z-10">
+            
+            <!-- Breadcrumbs -->
+            <div class="text-xs md:text-sm font-medium text-slate-500 mb-8 flex items-center gap-2 relative z-50">
+                <div class="relative group" id="dd1-wrap">
+                    <button class="flex items-center gap-1 hover:text-navy transition-colors focus:outline-none" id="btn-dd1">
+                        비즈니스 <i data-lucide="chevron-down" class="w-3.5 h-3.5 transition-transform duration-200" id="icon-dd1"></i>
+                    </button>
+                    <div class="dropdown-menu absolute left-0 top-full mt-2 w-32 bg-white border border-slate-200 rounded-lg shadow-lg opacity-0 invisible transform -translate-y-2 py-1" id="menu-dd1">
+                        <a href="index.html" class="block px-4 py-2 text-slate-600 hover:bg-slate-50 hover:text-navy transition-colors">홈</a>
+                        <a href="Menu_1.html" class="block px-4 py-2 text-slate-600 hover:bg-slate-50 hover:text-navy transition-colors">기관소개</a>
+                        <a href="Menu_2.html" class="block px-4 py-2 text-navy font-semibold bg-slate-50 transition-colors">비즈니스</a>
+                        
+                        
+                    </div>
+                </div>
+                
+                <span class="text-slate-300">/</span>
+                
+                <div class="relative group" id="dd2-wrap">
+                    <button class="flex items-center gap-1 hover:text-navy transition-colors text-navy font-semibold focus:outline-none" id="btn-dd2">
+                        자격증 및 강사과정 <i data-lucide="chevron-down" class="w-3.5 h-3.5 transition-transform duration-200" id="icon-dd2"></i>
+                    </button>
+                    <div class="dropdown-menu absolute left-0 top-full mt-2 w-44 bg-white border border-slate-200 rounded-lg shadow-lg opacity-0 invisible transform -translate-y-2 py-1" id="menu-dd2">
+                        <a href="Menu_2_1.html" class="block px-4 py-2 text-slate-600 hover:bg-slate-50 hover:text-navy transition-colors">단체교육 상세</a>
+                        <a href="#" class="block px-4 py-2 text-navy font-semibold bg-slate-50 transition-colors">자격증 및 강사과정</a>
+                        <a href="Menu_2_3.html" class="block px-4 py-2 text-slate-600 hover:bg-slate-50 hover:text-navy transition-colors">검사지 및 교구재</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Hero 타이틀 -->
+            <div class="max-w-4xl relative z-20">
+                <h2 class="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.2] mb-8 break-keep">
+                    <span class="block text-fill-anim line-1 pb-2">강사 양성 및 자격증 교육</span>
+                    <span class="block text-fill-anim line-2">깊이있는 경험이 차이를 만듭니다</span>
+                </h2>
+                
+                <div id="hero-subtext" class="opacity-0 translate-y-4 text-lg md:text-xl text-slate-600 font-light leading-relaxed break-keep max-w-2xl border-l-2 border-teal pl-4">
+                    교육원이 검증한 학술 데이터와 현장 실무 노하우를 전수하여, 독립적인 교육 비즈니스를 개척할 최고 수준의 자기이해 퍼실리테이터를 양성합니다.
+                </div>
+            </div>
+        </div>
+        
+        <div class="absolute right-0 top-0 w-1/3 h-full bg-gradient-to-l from-slate-50 to-transparent pointer-events-none z-0"></div>
+    </section>
+
+    <!-- 강사 양성 프로그램 전체 안내 및 주요 특징 섹션 -->
+    <section class="py-16 md:py-20 px-6 bg-slatebg relative border-b border-slate-200/60">
+        <div class="max-w-5xl mx-auto">
+            
+            <div class="flex items-center gap-4 mb-4 reveal-up">
+                <div class="w-1 h-8 bg-navy shrink-0"></div>
+                <h2 class="text-3xl md:text-4xl font-bold text-navy break-keep tracking-tight">전문 강사 양성 프로그램 안내</h2>
+            </div>
+            <p class="text-slate-600 text-base md:text-lg mb-10 reveal-up break-keep max-w-3xl pl-5" style="transition-delay: 100ms;">
+                한국자기이해교육원의 강사 양성 과정은 단순 이론 전달을 넘어, 현장에서 즉시 활용 가능한 전문 퍼실리테이터를 양성하는 통합 교육 체계입니다.
+            </p>
+
+            <!-- 과정 핵심 피처 4가지 (2x2 그리드) -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                
+                <div class="bg-white p-6 md:p-8 rounded-2xl border border-slate-200/80 shadow-sm hover:shadow-md transition-shadow">
+                    <div class="w-12 h-12 rounded-xl bg-navy/10 flex items-center justify-center text-navy mb-6">
+                        <i data-lucide="graduation-cap" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-navy mb-3 break-keep">체계적인 심화 커리큘럼</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed break-keep">
+                        기질적 성향 분석의 핵심 학술 이론부터 임상 시뮤레이션까지 단계별 모듈화된 전문 커리큘럼을 통해 깊이 있는 자기이해 분석 역량을 배양합니다.
+                    </p>
+                </div>
+
+                <div class="bg-white p-6 md:p-8 rounded-2xl border border-slate-200/80 shadow-sm hover:shadow-md transition-shadow">
+                    <div class="w-12 h-12 rounded-xl bg-teal/10 flex items-center justify-center text-teal mb-6">
+                        <i data-lucide="layers" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-navy mb-3 break-keep">현장 맞춤형 퍼실리테이션</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed break-keep">
+                        대학 진로 캠프, 기업 HRD 소통 워크숍, 정서 힐링 프로그램 등 대상별 맞춤 교안 작성 및 집단 퍼실리테이션 기법을 실습합니다.
+                    </p>
+                </div>
+
+                <div class="bg-white p-6 md:p-8 rounded-2xl border border-slate-200/80 shadow-sm hover:shadow-md transition-shadow">
+                    <div class="w-12 h-12 rounded-xl bg-teal/10 flex items-center justify-center text-teal mb-6">
+                        <i data-lucide="award" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-navy mb-3 break-keep">특허 검사지 & 라이선스 부여</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed break-keep">
+                        수료 및 검정을 거쳐 교육원 독자 특허 성향 진단지와 정서 교구재 툴킷의 활용 권한 및 공식 교육 라이선스가 발급됩니다.
+                    </p>
+                </div>
+
+                <div class="bg-white p-6 md:p-8 rounded-2xl border border-slate-200/80 shadow-sm hover:shadow-md transition-shadow">
+                    <div class="w-12 h-12 rounded-xl bg-navy/10 flex items-center justify-center text-navy mb-6">
+                        <i data-lucide="users" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-navy mb-3 break-keep">공식 파트너 강사 네트워크</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed break-keep">
+                        우수 수료자에게는 교육원 공식 파트너 강사 자격을 부여하며, 전국 대학교 및 공공기관·기업 출강 매칭 기회를 지속 연계합니다.
+                    </p>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- 제공중인 강사양성 과정 섹션 (주석 처리) -->
+    <!--
+    <section class="py-24 md:py-32 px-6 bg-slatebg relative">
+        <div class="max-w-5xl mx-auto">
+            
+            <div class="flex items-center gap-4 mb-4 reveal-up">
+                <div class="w-1 h-8 bg-navy shrink-0"></div>
+                <h2 class="text-3xl md:text-4xl font-bold text-navy break-keep tracking-tight">제공중인 강사양성 과정</h2>
+            </div>
+            <p class="text-slate-600 text-base md:text-lg mb-12 reveal-up break-keep max-w-3xl pl-5" style="transition-delay: 100ms;">교육원의 체계적인 커리큘럼 and 현장 중심 실습을 통해, 전문 자기이해 퍼실리테이터로 성장할 수 있는 4가지 핵심 강사 양성 트랙을 제공합니다.</p>
+
+            <div class="flex flex-col gap-6 unroll-list">
+                
+                <div class="unroll-card bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden flex flex-col cursor-pointer">
+                    <div class="p-6 md:p-8 flex-grow">
+                        <h3 class="text-xl md:text-2xl font-bold text-navy break-keep">자기이해지도사 양성 과정</h3>
+                    </div>
+                    <div class="bg-white border-t border-slate-100 p-5 md:px-8 flex justify-between items-center gap-4 relative">
+                        <div class="absolute top-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-slate-100 to-transparent"></div>
+                        <p class="text-slate-600 text-sm md:text-base break-keep font-medium">개인의 기질적 특성을 분석하고 심층 코칭을 수행하는 마스터 과정</p>
+                        <span class="country-badge text-xs font-bold text-slate-500 shrink-0 border border-slate-200 px-2 py-1 rounded bg-slate-50 uppercase tracking-wider font-mono">KR</span>
+                    </div>
+                    <div class="course-expand max-h-0 overflow-hidden transition-all duration-500 ease-in-out bg-white border-t border-slate-100">
+                        <div class="grid grid-cols-1 md:grid-cols-12 gap-6 p-6">
+                            <div class="md:col-span-5">
+                                <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?w=800&amp;h=500&amp;fit=crop" alt="자기이해지도사 양성 과정" class="w-full h-48 md:h-full object-cover rounded-md">
+                            </div>
+                            <div class="md:col-span-7 flex flex-col">
+                                <h4 class="text-lg font-bold text-navy mb-3">과정 커리큘럼</h4>
+                                <p class="text-slate-600 text-sm leading-relaxed break-keep flex-grow">본 과정은 다면적 자기이해 이론의 기초 개념부터 심화 실습까지 아우르는 120시간의 집중 커리큘럼입니다. 1단계에서는 기질적 성향 분석의 핵심 지표와 진단지 해석 방법론을 학습하며, 2단계에서는 실제 코칭 시뮬레이션과 현장 실습을 통해 임상적 적용 능력을 배양합니다. 수료 후 공식 파트너 강사로 등록되어 전국 단체 교육 현장에 직접 출강할 수 있는 자격이 부여됩니다.</p>
+                                <div class="mt-4 flex justify-end">
+                                    <span class="country-badge text-xs font-bold text-slate-500 shrink-0 border border-slate-200 px-2 py-1 rounded bg-slate-50 uppercase tracking-wider font-mono">KR</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="unroll-card bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden flex flex-col cursor-pointer">
+                    <div class="p-6 md:p-8 flex-grow">
+                        <h3 class="text-xl md:text-2xl font-bold text-navy break-keep">대학 진로 컨설턴트 과정</h3>
+                    </div>
+                    <div class="bg-white border-t border-slate-100 p-5 md:px-8 flex justify-between items-center gap-4 relative">
+                        <div class="absolute top-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-slate-100 to-transparent"></div>
+                        <p class="text-slate-600 text-sm md:text-base break-keep font-medium">청년층 정체성 확립 및 대학 취업지원센터 출강 전용 맞춤 퍼실리테이터 코스</p>
+                        <span class="country-badge text-xs font-bold text-slate-500 shrink-0 border border-slate-200 px-2 py-1 rounded bg-slate-50 uppercase tracking-wider font-mono">KR</span>
+                    </div>
+                    <div class="course-expand max-h-0 overflow-hidden transition-all duration-500 ease-in-out bg-white border-t border-slate-100">
+                        <div class="grid grid-cols-1 md:grid-cols-12 gap-6 p-6">
+                            <div class="md:col-span-5">
+                                <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?w=800&amp;h=500&amp;fit=crop" alt="대학 진로 컨설턴트 과정" class="w-full h-48 md:h-full object-cover rounded-md">
+                            </div>
+                            <div class="md:col-span-7 flex flex-col">
+                                <h4 class="text-lg font-bold text-navy mb-3">과정 커리큘럼</h4>
+                                <p class="text-slate-600 text-sm leading-relaxed break-keep flex-grow">대학 취업지원센터 및 청년 진로 상담소의 실제 현장을 대상으로 설계된 80시간 특화 과정입니다. 대학생의 정체성 확립을 위한 집단 워크숍 설계, 진로 탐색 알고리즘 활용법, 그리고 캠퍼스 내 강의 및 상담 퍼실리테이션 기법을 체계적으로 학습합니다. 졸업생 대상 진로 캠프 운영과 취업역량 강화 특강 설계 능력을 겸비하게 됩니다.</p>
+                                <div class="mt-4 flex justify-end">
+                                    <span class="country-badge text-xs font-bold text-slate-500 shrink-0 border border-slate-200 px-2 py-1 rounded bg-slate-50 uppercase tracking-wider font-mono">KR</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="unroll-card bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden flex flex-col cursor-pointer">
+                    <div class="p-6 md:p-8 flex-grow">
+                        <h3 class="text-xl md:text-2xl font-bold text-navy break-keep">기업 HR 소통 퍼실리테이터 과정</h3>
+                    </div>
+                    <div class="bg-white border-t border-slate-100 p-5 md:px-8 flex justify-between items-center gap-4 relative">
+                        <div class="absolute top-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-slate-100 to-transparent"></div>
+                        <p class="text-slate-600 text-sm md:text-base break-keep font-medium">대기업 및 조직 내 갈등 관리, 융합 커뮤니케이션 워크숍 전문 특화 강사 과정</p>
+                        <span class="country-badge text-xs font-bold text-slate-500 shrink-0 border border-slate-200 px-2 py-1 rounded bg-slate-50 uppercase tracking-wider font-mono">KR</span>
+                    </div>
+                    <div class="course-expand max-h-0 overflow-hidden transition-all duration-500 ease-in-out bg-white border-t border-slate-100">
+                        <div class="grid grid-cols-1 md:grid-cols-12 gap-6 p-6">
+                            <div class="md:col-span-5">
+                                <img src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?w=800&amp;h=500&amp;fit=crop" alt="기업 HR 소통 퍼실리테이터 과정" class="w-full h-48 md:h-full object-cover rounded-md">
+                            </div>
+                            <div class="md:col-span-7 flex flex-col">
+                                <h4 class="text-lg font-bold text-navy mb-3">과정 커리큘럼</h4>
+                                <p class="text-slate-600 text-sm leading-relaxed break-keep flex-grow">대기업 및 중견기업 인사팀 and 조직개발(OD) 부서를 위한 100시간 기업 특화 과정입니다. 조직 내 갈등 유형 분석, 팀 빌딩 워크숍 설계, 그리고 데이터 기반 조직 커뮤니케이션 진단 기법을 실제 기업 사례 중심으로 학습합니다. 임직원 성향 맞춤형 소통 전략 수립과 리더십 코칭 모델링을 통해 기업 HRD 전문가로 성장할 수 있습니다.</p>
+                                <div class="mt-4 flex justify-end">
+                                    <span class="country-badge text-xs font-bold text-slate-500 shrink-0 border border-slate-200 px-2 py-1 rounded bg-slate-50 uppercase tracking-wider font-mono">KR</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="unroll-card bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden flex flex-col cursor-pointer">
+                    <div class="p-6 md:p-8 flex-grow">
+                        <h3 class="text-xl md:text-2xl font-bold text-navy break-keep">감정 코칭 &amp; 힐링 교구재 지도자 과정</h3>
+                    </div>
+                    <div class="bg-white border-t border-slate-100 p-5 md:px-8 flex justify-between items-center gap-4 relative">
+                        <div class="absolute top-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-slate-100 to-transparent"></div>
+                        <p class="text-slate-600 text-sm md:text-base break-keep font-medium">자체 특허 감정 카드 및 교구재 키트를 활용한 고부가가치 심리 정서 코칭 마스터</p>
+                        <span class="country-badge text-xs font-bold text-slate-500 shrink-0 border border-slate-200 px-2 py-1 rounded bg-slate-50 uppercase tracking-wider font-mono">KR</span>
+                    </div>
+                    <div class="course-expand max-h-0 overflow-hidden transition-all duration-500 ease-in-out bg-white border-t border-slate-100">
+                        <div class="grid grid-cols-1 md:grid-cols-12 gap-6 p-6">
+                            <div class="md:col-span-5">
+                                <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=800&amp;h=500&amp;fit=crop" alt="감정 코칭 힐링 교구재 지도자 과정" class="w-full h-48 md:h-full object-cover rounded-md">
+                            </div>
+                            <div class="md:col-span-7 flex flex-col">
+                                <h4 class="text-lg font-bold text-navy mb-3">과정 커리큘럼</h4>
+                                <p class="text-slate-600 text-sm leading-relaxed break-keep flex-grow">교육원 자체 특허 감정 카드(EC-Deck) 및 힐링 교구재 키트를 활용하는 60시간 실습 중심 과정입니다. 48종 기초 감정과 24종 복합 감정의 분류 체계를 익히고, 참여자별 정서 패턴을 맞춤형으로 설계하는 코칭 시나리오를 직접 작성합니다. 교구재 활용 권한과 디지털 라이선스가 수료와 동시에 발급되며, 강사 전용 몰을 통해 지속적인 재고 공급이 가능합니다.</p>
+                                <div class="mt-4 flex justify-end">
+                                    <span class="country-badge text-xs font-bold text-slate-500 shrink-0 border border-slate-200 px-2 py-1 rounded bg-slate-50 uppercase tracking-wider font-mono">KR</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+    -->
+
+    <!-- 자격증 & 강사 양성 비즈니스 프로세스 섹션 -->
+    <section class="py-16 md:py-20 px-6 bg-white relative border-t border-slate-100">
+        <div class="max-w-5xl mx-auto">
+            
+            <div class="flex items-center gap-4 mb-4 reveal-up">
+                <div class="w-1 h-8 bg-navy shrink-0"></div>
+                <h2 class="text-3xl md:text-4xl font-bold text-navy break-keep tracking-tight">강사 양성 및 비즈니스 운영 프로세스</h2>
+            </div>
+            <p class="text-slate-600 text-base md:text-lg mb-12 reveal-up break-keep max-w-3xl pl-5" style="transition-delay: 100ms;">
+                개인의 자격 취득에 그치지 않고, 교육원의 검증된 인프라와 결합하여 전문 강사로서 지속 가능한 교육 비즈니스 생태계를 구축합니다.
+            </p>
+
+            <!-- 비즈니스 흐름 4단계 카드 -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- STEP 01 -->
+                <div class="bg-slatebg p-6 rounded-xl border border-slate-200/80 shadow-sm flex flex-col justify-between hover:shadow-md transition-shadow">
+                    <div>
+                        <div class="flex justify-between items-center mb-4">
+                            <span class="text-xs font-bold text-teal tracking-widest uppercase bg-teal/10 px-2.5 py-1 rounded-md">STEP 01</span>
+                            <i data-lucide="book-open" class="w-6 h-6 text-navy/40"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-navy mb-2 break-keep">체계적 교육 & 자격 취득</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed break-keep">
+                            학술 데이터와 임상 실무 중심의 체계적인 커리큘럼을 이수하고, 정식 공인 민간자격증을 취득합니다.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- STEP 02 -->
+                <div class="bg-slatebg p-6 rounded-xl border border-slate-200/80 shadow-sm flex flex-col justify-between hover:shadow-md transition-shadow">
+                    <div>
+                        <div class="flex justify-between items-center mb-4">
+                            <span class="text-xs font-bold text-teal tracking-widest uppercase bg-teal/10 px-2.5 py-1 rounded-md">STEP 02</span>
+                            <i data-lucide="user-check" class="w-6 h-6 text-navy/40"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-navy mb-2 break-keep">파트너 강사 인프라 연계</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed break-keep">
+                            교육원 공식 파트너 강사로 등록되어 특허 진단지 사용 권한 및 전용 콘텐츠 라이선스를 부여받습니다.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- STEP 03 -->
+                <div class="bg-slatebg p-6 rounded-xl border border-slate-200/80 shadow-sm flex flex-col justify-between hover:shadow-md transition-shadow">
+                    <div>
+                        <div class="flex justify-between items-center mb-4">
+                            <span class="text-xs font-bold text-teal tracking-widest uppercase bg-teal/10 px-2.5 py-1 rounded-md">STEP 03</span>
+                            <i data-lucide="briefcase" class="w-6 h-6 text-navy/40"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-navy mb-2 break-keep">전국 출강 & 워크숍 매칭</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed break-keep">
+                            대학교 취업지원센터, 공공기관, 대기업 임직원 특강 및 단체 교육 현장에 수석 강사로 우선 배정됩니다.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- STEP 04 -->
+                <div class="bg-slatebg p-6 rounded-xl border border-slate-200/80 shadow-sm flex flex-col justify-between hover:shadow-md transition-shadow">
+                    <div>
+                        <div class="flex justify-between items-center mb-4">
+                            <span class="text-xs font-bold text-teal tracking-widest uppercase bg-teal/10 px-2.5 py-1 rounded-md">STEP 04</span>
+                            <i data-lucide="trending-up" class="w-6 h-6 text-navy/40"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-navy mb-2 break-keep">교구재 공급 & 수익 모델 확대</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed break-keep">
+                            진단 검사지 및 정서 힐링 교구재를 도매가로 공급받아 자체 가치 창출 및 독자적 교육 사업을 확장합니다.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 비즈니스 핵심 강점 요약 파트 -->
+            <div class="mt-12 p-8 bg-slatebg rounded-2xl border border-slate-200 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+                <div class="space-y-2">
+                    <h4 class="text-xl font-bold text-navy break-keep">지속 가능한 강사 비즈니스 파트너십</h4>
+                    <p class="text-slate-600 text-sm break-keep leading-relaxed">
+                        단순 자격증 발급에 그치지 않고, 교육 콘텐츠 공급 - 강의 매칭 - 교구재 유통으로 이어지는 선순환 수익 구조를 제공합니다.
+                    </p>
+                </div>
+                <button class="modal-trigger bg-teal hover:bg-teal-600 text-white px-6 py-3 rounded-lg text-sm font-semibold transition-colors shadow-sm shrink-0 cursor-pointer" data-target="modal-contact">
+                    강사 파트너십 문의
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- 민간 자격증 과정 섹션 (주석 처리)
+    <section class="py-24 md:py-32 px-6 bg-white relative border-t border-slate-100">
+        <div class="max-w-5xl mx-auto">
+            
+            <div class="flex items-center gap-4 mb-4 reveal-up">
+                <div class="w-1 h-8 bg-navy shrink-0"></div>
+                <h2 class="text-3xl md:text-4xl font-bold text-navy break-keep tracking-tight">민간 자격증 과정</h2>
+            </div>
+            <p class="text-slate-600 text-base md:text-lg mb-12 reveal-up break-keep max-w-3xl pl-5" style="transition-delay: 100ms;">한국직업연구원에 정식 등록된 공인 민간자격증으로, 전문 강사 활동 및 교육 현장 출강에 필요한 공식 자격을 체계적으로 취득할 수 있습니다.</p>
+
+            <div class="flex flex-col gap-6 unroll-list">
+                
+                <div class="unroll-card bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden flex flex-col cursor-pointer">
+                    <div class="p-6 md:p-8 flex-grow">
+                        <h3 class="text-xl md:text-2xl font-bold text-navy break-keep">자기이해지도사 1급</h3>
+                    </div>
+                    <div class="bg-white border-t border-slate-100 p-5 md:px-8 flex justify-between items-center gap-4 relative">
+                        <div class="absolute top-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-slate-100 to-transparent"></div>
+                        <p class="text-slate-600 text-sm md:text-base break-keep font-medium">한국직업연구원 정식 등록 민간자격 / 기관 수석 출강 권한 부여</p>
+                        <span class="country-badge text-xs font-bold text-slate-500 shrink-0 border border-slate-200 px-2 py-1 rounded bg-slate-50 uppercase tracking-wider font-mono">KR</span>
+                    </div>
+                    <div class="course-expand max-h-0 overflow-hidden transition-all duration-500 ease-in-out bg-white border-t border-slate-100">
+                        <div class="grid grid-cols-1 md:grid-cols-12 gap-6 p-6">
+                            <div class="md:col-span-5">
+                                <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=800&amp;h=500&amp;fit=crop" alt="자기이해지도사 1급" class="w-full h-48 md:h-full object-cover rounded-md">
+                            </div>
+                            <div class="md:col-span-7 flex flex-col">
+                                <h4 class="text-lg font-bold text-navy mb-3">자격 상세 기준</h4>
+                                <p class="text-slate-600 text-sm leading-relaxed break-keep flex-grow">한국직업연구원 정식 등록 민간자격(등록번호 제2026-001234-1호)으로, 교육원 최고 수준의 전문 강사 자격입니다. 1급 취득자는 기관 수석 출강 강사로 활동할 수 있으며, 전국 대학교 및 공공기관 워크숍에 우선적으로 배정됩니다. 자격증 발급을 위해서는 필수 이론 과정 80시간, 현장 실습 40시간, 그리고 종합 평가 70점 이상의 합격이 필요합니다.</p>
+                                <div class="mt-4 flex justify-end">
+                                    <span class="country-badge text-xs font-bold text-slate-500 shrink-0 border border-slate-200 px-2 py-1 rounded bg-slate-50 uppercase tracking-wider font-mono">KR</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="unroll-card bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden flex flex-col cursor-pointer">
+                    <div class="p-6 md:p-8 flex-grow">
+                        <h3 class="text-xl md:text-2xl font-bold text-navy break-keep">자기이해지도사 2급</h3>
+                    </div>
+                    <div class="bg-white border-t border-slate-100 p-5 md:px-8 flex justify-between items-center gap-4 relative">
+                        <div class="absolute top-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-slate-100 to-transparent"></div>
+                        <p class="text-slate-600 text-sm md:text-base break-keep font-medium">한국직업연구원 정식 등록 민간자격 / 전문 상담 및 진단지 활용 권한</p>
+                        <span class="country-badge text-xs font-bold text-slate-500 shrink-0 border border-slate-200 px-2 py-1 rounded bg-slate-50 uppercase tracking-wider font-mono">KR</span>
+                    </div>
+                    <div class="course-expand max-h-0 overflow-hidden transition-all duration-500 ease-in-out bg-white border-t border-slate-100">
+                        <div class="grid grid-cols-1 md:grid-cols-12 gap-6 p-6">
+                            <div class="md:col-span-5">
+                                <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=800&amp;h=500&amp;fit=crop" alt="자기이해지도사 2급" class="w-full h-48 md:h-full object-cover rounded-md">
+                            </div>
+                            <div class="md:col-span-7 flex flex-col">
+                                <h4 class="text-lg font-bold text-navy mb-3">자격 상세 기준</h4>
+                                <p class="text-slate-600 text-sm leading-relaxed break-keep flex-grow">한국직업연구원 정식 등록 민간자격(등록번호 제2026-001234-2호)으로, 1급에 준하는 전문 상담 및 진단지 활용 권한을 보유합니다. 소규모 집단 워크숍 and 기업 부서별 세미나 강사로 활동 가능하며, 교육원의 다면적 자기이해 검사지 전 범위를 해석하고 적용할 수 있습니다. 1급 진급을 위한 선수 자격으로 인정됩니다.</p>
+                                <div class="mt-4 flex justify-end">
+                                    <span class="country-badge text-xs font-bold text-slate-500 shrink-0 border border-slate-200 px-2 py-1 rounded bg-slate-50 uppercase tracking-wider font-mono">KR</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="unroll-card bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden flex flex-col cursor-pointer">
+                    <div class="p-6 md:p-8 flex-grow">
+                        <h3 class="text-xl md:text-2xl font-bold text-navy break-keep">청년 진로 카운셀러 1급</h3>
+                    </div>
+                    <div class="bg-white border-t border-slate-100 p-5 md:px-8 flex justify-between items-center gap-4 relative">
+                        <div class="absolute top-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-slate-100 to-transparent"></div>
+                        <p class="text-slate-600 text-sm md:text-base break-keep font-medium">청년 정체성 분석 알고리즘 임상 평가 이수 강사 자격 보증</p>
+                        <span class="country-badge text-xs font-bold text-slate-500 shrink-0 border border-slate-200 px-2 py-1 rounded bg-slate-50 uppercase tracking-wider font-mono">KR</span>
+                    </div>
+                    <div class="course-expand max-h-0 overflow-hidden transition-all duration-500 ease-in-out bg-white border-t border-slate-100">
+                        <div class="grid grid-cols-1 md:grid-cols-12 gap-6 p-6">
+                            <div class="md:col-span-5">
+                                <img src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?w=800&amp;h=500&amp;fit=crop" alt="청년 진로 카운셀러 1급" class="w-full h-48 md:h-full object-cover rounded-md">
+                            </div>
+                            <div class="md:col-span-7 flex flex-col">
+                                <h4 class="text-lg font-bold text-navy mb-3">자격 상세 기준</h4>
+                                <p class="text-slate-600 text-sm leading-relaxed break-keep flex-grow">청년층 대상 진로 설계 및 정체성 코칭에 특화된 민간자격으로, 교육원 독자 개발한 청년 정체성 분석 알고리즘의 임상 평가 이수를 통해 강사 자격이 보증됩니다. 대학교 취업지원센터, 청년센터, 그리고 지역 인재 양성 기관의 공식 강사로 활동할 수 있으며, 진로 캠프 및 집단 상담 프로그램을 독립적으로 설계·운영할 수 있습니다.</p>
+                                <div class="mt-4 flex justify-end">
+                                    <span class="country-badge text-xs font-bold text-slate-500 shrink-0 border border-slate-200 px-2 py-1 rounded bg-slate-50 uppercase tracking-wider font-mono">KR</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="unroll-card bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden flex flex-col cursor-pointer">
+                    <div class="p-6 md:p-8 flex-grow">
+                        <h3 class="text-xl md:text-2xl font-bold text-navy break-keep">조직 융합 퍼실리테이터 1급</h3>
+                    </div>
+                    <div class="bg-white border-t border-slate-100 p-5 md:px-8 flex justify-between items-center gap-4 relative">
+                        <div class="absolute top-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-slate-100 to-transparent"></div>
+                        <p class="text-slate-600 text-sm md:text-base break-keep font-medium">기업 HR 애널리틱스 및 데이터 기반 조직 체질 개선 컨설턴트 자격</p>
+                        <span class="country-badge text-xs font-bold text-slate-500 shrink-0 border border-slate-200 px-2 py-1 rounded bg-slate-50 uppercase tracking-wider font-mono">KR</span>
+                    </div>
+                    <div class="course-expand max-h-0 overflow-hidden transition-all duration-500 ease-in-out bg-white border-t border-slate-100">
+                        <div class="grid grid-cols-1 md:grid-cols-12 gap-6 p-6">
+                            <div class="md:col-span-5">
+                                <img src="https://images.unsplash.com/photo-1517048676732-d65bc937f952?w=800&amp;h=500&amp;fit=crop" alt="조직 융합 퍼실리테이터 1급" class="w-full h-48 md:h-full object-cover rounded-md">
+                            </div>
+                            <div class="md:col-span-7 flex flex-col">
+                                <h4 class="text-lg font-bold text-navy mb-3">자격 상세 기준</h4>
+                                <p class="text-slate-600 text-sm leading-relaxed break-keep flex-grow">기업 HR 애널리틱스 및 데이터 기반 조직 체질 개선 컨설턴트 자격입니다. 조직 내 소통 벽 분석, 갈등 유형 진단, 그리고 팀 융합 솔루션 설계 능력을 공식적으로 인증받습니다. 대기업 인사팀, 조직개발(OD) 파트, 그리고 외부 강사로서 기업 커뮤니케이션 워크숍을 전문적으로 수행할 수 있으며, 수료 후 공식 파트너 강사 네트워크에 편입됩니다.</p>
+                                <div class="mt-4 flex justify-end">
+                                    <span class="country-badge text-xs font-bold text-slate-500 shrink-0 border border-slate-200 px-2 py-1 rounded bg-slate-50 uppercase tracking-wider font-mono">KR</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="unroll-card bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden flex flex-col cursor-pointer">
+                    <div class="p-6 md:p-8 flex-grow">
+                        <h3 class="text-xl md:text-2xl font-bold text-navy break-keep">정서 교구 지도 전문가</h3>
+                    </div>
+                    <div class="bg-white border-t border-slate-100 p-5 md:px-8 flex justify-between items-center gap-4 relative">
+                        <div class="absolute top-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-slate-100 to-transparent"></div>
+                        <p class="text-slate-600 text-sm md:text-base break-keep font-medium">교육원 독점 개발 진단 툴킷 및 카드덱 유통/강의 마스터 인증 라이선스</p>
+                        <span class="country-badge text-xs font-bold text-slate-500 shrink-0 border border-slate-200 px-2 py-1 rounded bg-slate-50 uppercase tracking-wider font-mono">KR</span>
+                    </div>
+                    <div class="course-expand max-h-0 overflow-hidden transition-all duration-500 ease-in-out bg-white border-t border-slate-100">
+                        <div class="grid grid-cols-1 md:grid-cols-12 gap-6 p-6">
+                            <div class="md:col-span-5">
+                                <img src="https://images.unsplash.com/photo-1606326608606-aa0b62935f2b?w=800&amp;h=500&amp;fit=crop" alt="정서 교구 지도 전문가" class="w-full h-48 md:h-full object-cover rounded-md">
+                            </div>
+                            <div class="md:col-span-7 flex flex-col">
+                                <h4 class="text-lg font-bold text-navy mb-3">자격 상세 기준</h4>
+                                <p class="text-slate-600 text-sm leading-relaxed break-keep flex-grow">교육원 독점 개발한 감정 코칭 카드덱(EC-Deck), 집단 역학 보드게임, 그리고 오프라인 워크숍 실습 툴킷의 유통 및 강의 마스터 인증 라이선스입니다. 교구재 제작사와의 직접 계약을 통해 도매가로 공급받을 수 있으며, 자체 브랜드 워크숍에 교구재를 활용한 고부가가치 프로그램을 상품화할 수 있는 독점적 권한이 부여됩니다.</p>
+                                <div class="mt-4 flex justify-end">
+                                    <span class="country-badge text-xs font-bold text-slate-500 shrink-0 border border-slate-200 px-2 py-1 rounded bg-slate-50 uppercase tracking-wider font-mono">KR</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="unroll-card bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden flex flex-col cursor-pointer">
+                    <div class="p-6 md:p-8 flex-grow">
+                        <h3 class="text-xl md:text-2xl font-bold text-navy break-keep">글로벌 자기이해 코치 (미국/국제)</h3>
+                    </div>
+                    <div class="bg-white border-t border-slate-100 p-5 md:px-8 flex justify-between items-center gap-4 relative">
+                        <div class="absolute top-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-slate-100 to-transparent"></div>
+                        <p class="text-slate-600 text-sm md:text-base break-keep font-medium">미국 정서지능협회(ISEI) 공식 연계 / 글로벌 인지 행동 코칭 자격</p>
+                        <span class="country-badge text-xs font-bold text-slate-500 shrink-0 border border-slate-200 px-2 py-1 rounded bg-slate-50 uppercase tracking-wider font-mono">US</span>
+                    </div>
+                    <div class="course-expand max-h-0 overflow-hidden transition-all duration-500 ease-in-out bg-white border-t border-slate-100">
+                        <div class="grid grid-cols-1 md:grid-cols-12 gap-6 p-6">
+                            <div class="md:col-span-5">
+                                <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=800&amp;h=500&amp;fit=crop" alt="글로벌 자기이해 코치" class="w-full h-48 md:h-full object-cover rounded-md">
+                            </div>
+                            <div class="md:col-span-7 flex flex-col">
+                                <h4 class="text-lg font-bold text-navy mb-3">자격 상세 기준</h4>
+                                <p class="text-slate-600 text-sm leading-relaxed break-keep flex-grow">미국 정서지능협회(ISEI) 및 글로벌 파트너 대학들과의 학술 협약을 기반으로 하는 국제 라이선스입니다. 다국어(영어, 중국어, 일본어) 성향 진단지 판독 기법과 다문화(Cross-cultural) 퍼실리테이션 모듈을 체계적으로 훈련합니다. 취득자는 국내 글로벌 기업의 HRD 워크숍은 물론, 해외 교민 단체 및 아시아·북미권 현지 교육 캠프에 출강 기회가 연계됩니다.</p>
+                                <div class="mt-4 flex justify-end">
+                                    <span class="country-badge text-xs font-bold text-slate-500 shrink-0 border border-slate-200 px-2 py-1 rounded bg-slate-50 uppercase tracking-wider font-mono">US</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="unroll-card bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden flex flex-col cursor-pointer">
+                    <div class="p-6 md:p-8 flex-grow">
+                        <h3 class="text-xl md:text-2xl font-bold text-navy break-keep">글로벌 진로 카운셀러 (일본/아시아)</h3>
+                    </div>
+                    <div class="bg-white border-t border-slate-100 p-5 md:px-8 flex justify-between items-center gap-4 relative">
+                        <div class="absolute top-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-slate-100 to-transparent"></div>
+                        <p class="text-slate-600 text-sm md:text-base break-keep font-medium">일본 커리어 컨설팅 협회(JCCA) 공동 인증 / 글로벌 진로 설계 및 취업 지원 전문가</p>
+                        <span class="country-badge text-xs font-bold text-slate-500 shrink-0 border border-slate-200 px-2 py-1 rounded bg-slate-50 uppercase tracking-wider font-mono">JP</span>
+                    </div>
+                    <div class="course-expand max-h-0 overflow-hidden transition-all duration-500 ease-in-out bg-white border-t border-slate-100">
+                        <div class="grid grid-cols-1 md:grid-cols-12 gap-6 p-6">
+                            <div class="md:col-span-5">
+                                <img src="https://images.unsplash.com/photo-1557804506-669a67965ba0?w=800&amp;h=500&amp;fit=crop" alt="글로벌 진로 카운셀러" class="w-full h-48 md:h-full object-cover rounded-md">
+                            </div>
+                            <div class="md:col-span-7 flex flex-col">
+                                <h4 class="text-lg font-bold text-navy mb-3">자격 상세 기준</h4>
+                                <p class="text-slate-600 text-sm leading-relaxed break-keep flex-grow">일본 커리어 컨설팅 협회(JCCA) 및 아시아 주요 대학 취업지원처와의 파트너십을 통해 발급되는 국제 인증 자격증입니다. 일본 및 아시아 권역 특화 기업 문화 적응 가이드, 해외 취업 역량 평가 알고리즘을 이수합니다. 수료 후 일본 현지 대학생 진로 컨설팅 및 해외 지사를 거점으로 하는 글로벌 인재 파견 교육 강사로 활약하게 됩니다.</p>
+                                <div class="mt-4 flex justify-end">
+                                    <span class="country-badge text-xs font-bold text-slate-500 shrink-0 border border-slate-200 px-2 py-1 rounded bg-slate-50 uppercase tracking-wider font-mono">JP</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+    -->
+
+    <!-- FAQ 섹션 -->
+    <section class="bg-slatebg py-24 md:py-32 px-6 border-t border-slate-200">
+        <div class="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-12 lg:gap-16 items-start">
+            
+            <div class="md:col-span-4 md:sticky md:top-32 reveal-up">
+                <span class="text-teal font-bold text-sm tracking-widest block mb-4">FAQ VERIFICATION</span>
+                <h2 class="text-3xl md:text-4xl font-bold text-navy leading-tight break-keep">
+                    의뢰 전,<br>확인해보세요
+                </h2>
+                <div class="mt-6 w-12 h-1 bg-navy"></div>
+                <p class="mt-6 text-slate-500 text-sm break-keep pr-4 leading-relaxed">
+                    강사 양성 과정 및 자격증 취득과 관련하여 수강생분들이 자주 묻는 질문들을 모았습니다.
+                </p>
+            </div>
+
+            <div class="md:col-span-8 space-y-4 reveal-up" style="transition-delay: 200ms;">
+                
+                <!-- FAQ Item 01 -->
+                <div class="faq-item bg-white border border-slate-200 rounded-xl overflow-hidden shadow-sm transition-shadow hover:shadow-md">
+                    <button class="w-full px-6 py-6 text-left flex justify-between items-center bg-white z-10 relative focus:outline-none">
+                        <span class="font-bold text-navy text-base md:text-lg pr-8 break-keep">비전공자도 강사 과정이나 자격증 취득에 도전할 수 있나요?</span>
+                        <div class="acc-icon-wrap shrink-0">
+                            <div class="acc-line-h"></div>
+                            <div class="acc-line-v"></div>
+                        </div>
+                    </button>
+                    <div class="faq-content max-h-0 opacity-0 overflow-hidden transition-all duration-500 ease-in-out bg-slate-50">
+                        <div class="px-6 pb-6 text-slate-600 text-sm md:text-base leading-relaxed border-t border-slate-100 pt-4 break-keep">
+                            네, 충분히 가능합니다. 본 교육원의 커리큘럼은 기초 이론부터 실전 임상 실습까지 체계적인 단계별 모듈로 구성되어 있어, 전공 여부와 관계없이 전문가로 성장할 수 있습니다.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FAQ Item 02 -->
+                <div class="faq-item bg-white border border-slate-200 rounded-xl overflow-hidden shadow-sm transition-shadow hover:shadow-md">
+                    <button class="w-full px-6 py-6 text-left flex justify-between items-center bg-white z-10 relative focus:outline-none">
+                        <span class="font-bold text-navy text-base md:text-lg pr-8 break-keep">자격증 취득 후 실제로 출강할 수 있는 기회가 주어지나요?</span>
+                        <div class="acc-icon-wrap shrink-0">
+                            <div class="acc-line-h"></div>
+                            <div class="acc-line-v"></div>
+                        </div>
+                    </button>
+                    <div class="faq-content max-h-0 opacity-0 overflow-hidden transition-all duration-500 ease-in-out bg-slate-50">
+                        <div class="px-6 pb-6 text-slate-600 text-sm md:text-base leading-relaxed border-t border-slate-100 pt-4 break-keep">
+                            우수 수료자 및 1급 자격 취득자에게는 교육원 공식 파트너 강사 자격을 부여하며, 교육원과 협약된 전국 대학교 및 공공기관 워크숍에 우선 출강 기회를 매칭해 드립니다.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FAQ Item 03 -->
+                <div class="faq-item bg-white border border-slate-200 rounded-xl overflow-hidden shadow-sm transition-shadow hover:shadow-md">
+                    <button class="w-full px-6 py-6 text-left flex justify-between items-center bg-white z-10 relative focus:outline-none">
+                        <span class="font-bold text-navy text-base md:text-lg pr-8 break-keep">한국직업연구원에 정식 등록된 자격증이 맞나요?</span>
+                        <div class="acc-icon-wrap shrink-0">
+                            <div class="acc-line-h"></div>
+                            <div class="acc-line-v"></div>
+                        </div>
+                    </button>
+                    <div class="faq-content max-h-0 opacity-0 overflow-hidden transition-all duration-500 ease-in-out bg-slate-50">
+                        <div class="px-6 pb-6 text-slate-600 text-sm md:text-base leading-relaxed border-t border-slate-100 pt-4 break-keep">
+                            네, 본 교육원에서 발급하는 모든 자격 과정은 관련 법령에 의거하여 한국직업연구원에 정식 등록 검증을 마친 공인 민간자격증입니다.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FAQ Item 04 -->
+                <div class="faq-item bg-white border border-slate-200 rounded-xl overflow-hidden shadow-sm transition-shadow hover:shadow-md">
+                    <button class="w-full px-6 py-6 text-left flex justify-between items-center bg-white z-10 relative focus:outline-none">
+                        <span class="font-bold text-navy text-base md:text-lg pr-8 break-keep">강사 교육 과정에 교구재나 검사지 사용 라이선스도 포함되어 있나요?</span>
+                        <div class="acc-icon-wrap shrink-0">
+                            <div class="acc-line-h"></div>
+                            <div class="acc-line-v"></div>
+                        </div>
+                    </button>
+                    <div class="faq-content max-h-0 opacity-0 overflow-hidden transition-all duration-500 ease-in-out bg-slate-50">
+                        <div class="px-6 pb-6 text-slate-600 text-sm md:text-base leading-relaxed border-t border-slate-100 pt-4 break-keep">
+                            마스터 코스 과정 내에 자체 개발 다면적 성향 진단지 활용 권한과 디지털 라이선스 교육이 포함되어 있으며, 수료 후 강사 전용 몰을 통해 교구재를 도매가로 위탁 공급받으실 수 있습니다.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FAQ Item 05 -->
+                <div class="faq-item bg-white border border-slate-200 rounded-xl overflow-hidden shadow-sm transition-shadow hover:shadow-md">
+                    <button class="w-full px-6 py-6 text-left flex justify-between items-center bg-white z-10 relative focus:outline-none">
+                        <span class="font-bold text-navy text-base md:text-lg pr-8 break-keep">자격증 시험 일정과 합격 기준은 어떻게 되나요?</span>
+                        <div class="acc-icon-wrap shrink-0">
+                            <div class="acc-line-h"></div>
+                            <div class="acc-line-v"></div>
+                        </div>
+                    </button>
+                    <div class="faq-content max-h-0 opacity-0 overflow-hidden transition-all duration-500 ease-in-out bg-slate-50">
+                        <div class="px-6 pb-6 text-slate-600 text-sm md:text-base leading-relaxed border-t border-slate-100 pt-4 break-keep">
+                            각 과정 교육 과정 수료 후 정기 필기 시험 및 실전 시연 평가가 진행됩니다. 종합 점수 70점 이상인 경우 자격증이 최종 발급됩니다.
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 하단 이메일 문의 접수 폼 -->
+    <section class="py-24 px-6 bg-white relative border-t border-slate-200">
+        <div class="max-w-4xl mx-auto">
+            <div class="bg-slatebg rounded-2xl shadow-sm border border-slate-200/60 p-8 md:p-12 reveal-up">
+                
+                <div class="text-center mb-10">
+                    <h3 class="text-2xl md:text-3xl font-bold text-navy break-keep">연락처를 남겨주시면 빠른 시일 내로 확인 후 연락드리겠습니다.</h3>
+                </div>
+
+                <form id="consultation-form" class="space-y-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        
+                        <div class="col-span-1">
+                            <label for="frm-name" class="block text-sm font-medium text-slate-500 mb-2">이름</label>
+                            <input type="text" id="frm-name" required class="w-full bg-white border border-slate-200 text-slate-900 rounded-lg focus:ring-4 focus:ring-teal/20 focus:border-teal block p-3.5 transition-colors outline-none" placeholder="임창현">
+                        </div>
+
+                        <div class="col-span-1">
+                            <label for="frm-phone" class="block text-sm font-medium text-slate-500 mb-2">연락처</label>
+                            <input type="tel" id="frm-phone" required class="w-full bg-white border border-slate-200 text-slate-900 rounded-lg focus:ring-4 focus:ring-teal/20 focus:border-teal block p-3.5 transition-colors outline-none" placeholder="010-1234-5678">
+                        </div>
+
+                        <div class="col-span-1 md:col-span-2">
+                            <label for="frm-email" class="block text-sm font-medium text-slate-500 mb-2">이메일</label>
+                            <input type="email" id="frm-email" required class="w-full bg-white border border-slate-200 text-slate-900 rounded-lg focus:ring-4 focus:ring-teal/20 focus:border-teal block p-3.5 transition-colors outline-none" placeholder="example@ksui.co.kr">
+                        </div>
+
+                        <div class="col-span-1 md:col-span-2">
+                            <label for="frm-message" class="block text-sm font-medium text-slate-500 mb-2">문의내용</label>
+                            <textarea id="frm-message" rows="5" required class="w-full bg-white border border-slate-200 text-slate-900 rounded-lg focus:ring-4 focus:ring-teal/20 focus:border-teal block p-3.5 transition-colors outline-none resize-none" placeholder="문의하실 내용을 상세히 적어주세요."></textarea>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-col md:flex-row justify-between items-center gap-6 mt-8 pt-6 border-t border-slate-100">
+                        <div class="flex items-center w-full md:w-auto">
+                            <input id="frm-consent" type="checkbox" required class="w-4 h-4 text-teal bg-white border-slate-300 rounded focus:ring-teal focus:ring-2 cursor-pointer">
+                            <label for="frm-consent" class="ml-2 text-sm font-medium text-slate-600 cursor-pointer">개인정보 수집 및 이용에 동의합니다.</label>
+                            <button type="button" id="btn-privacy-detail" class="ml-2 text-sm text-teal hover:text-teal-600 underline underline-offset-2 shrink-0 focus:outline-none">[자세히보기]</button>
+                        </div>
+                        
+                        <button type="submit" class="w-full md:w-auto text-white bg-navy hover:bg-navy-dark focus:ring-4 focus:ring-navy/30 font-medium rounded-lg text-base px-8 py-3.5 text-center transition-colors shadow-sm focus:outline-none">
+                            문의 접수하기
+                        </button>
+                    </div>
+                </form>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 개인정보 처리방침 모달 -->
+    <div id="privacy-modal" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+        <div id="privacy-modal-card" class="bg-white rounded-2xl shadow-2xl p-6 md:p-8 max-w-xl w-full relative">
+            <button type="button" id="close-privacy-btn" class="absolute top-4 right-4 text-slate-400 hover:text-slate-600 focus:outline-none">
+                <i data-lucide="x" class="w-6 h-6"></i>
+            </button>
+            
+            <h3 class="text-xl font-bold text-navy mb-4">개인정보 수집 및 이용 동의</h3>
+            
+            <div class="text-slate-600 text-sm leading-relaxed overflow-y-auto max-h-[50vh] pr-2 space-y-4 text-left border-y border-slate-100 py-4">
+                <p>한국자기이해교육원(이하 '교육원')은 고객 문의 응대 및 서비스 제공을 위해 아래와 같이 개인정보를 수집 및 이용합니다.</p>
+                <div>
+                    <h4 class="font-bold text-slate-800 mb-1">1. 수집하는 개인정보 항목</h4>
+                    <p>수집 항목: 성명, 연락처(전화번호), 이메일 주소, 소속 기관명, 문의 내용</p>
+                </div>
+                <div>
+                    <h4 class="font-bold text-slate-800 mb-1">2. 개인정보의 수집 및 이용 목적</h4>
+                    <p>목적: 문의 사항 확인, 답변 전달 및 상담 진행을 위한 의사소통 경로 확보</p>
+                </div>
+                <div>
+                    <h4 class="font-bold text-slate-800 mb-1">3. 개인정보의 보유 및 이용 기간</h4>
+                    <p>목적: 법령에 따른 보존 기간 또는 목적 달성 후 지체 없이 파기 (최대 1년 보존)</p>
+                </div>
+                <div>
+                    <h4 class="font-bold text-slate-800 mb-1">4. 동의 거부 권리 및 불이익</h4>
+                    <p>고객님은 개인정보 수집 및 이용 동의를 거부할 권리가 있습니다. 단, 동의하지 않으실 경우 상담 서비스 접수 및 이용이 제한됩니다.</p>
+                </div>
+            </div>
+            
+            <div class="mt-6 flex justify-end">
+                <button type="button" id="confirm-privacy-btn" class="w-full sm:w-auto bg-teal hover:bg-teal-600 text-white px-6 py-2.5 rounded-lg text-sm font-medium transition-colors shadow-sm focus:outline-none">
+                    확인
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 문의 접수 완료 성공 모달 -->
+    <div id="success-modal" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+        <div id="modal-card" class="bg-white rounded-2xl shadow-2xl p-8 md:p-10 max-w-md w-full text-center relative">
+            <div class="mx-auto flex items-center justify-center h-16 w-16 rounded-full bg-teal/10 mb-6">
+                <i data-lucide="check-circle" class="w-8 h-8 text-teal"></i>
+            </div>
+            <h4 class="text-xl font-bold text-navy mb-3 break-keep">접수 완료</h4>
+            <p class="text-slate-600 leading-relaxed text-sm md:text-base break-keep mb-8">
+                문의 접수가 완료되었습니다.<br>담당 연구원이 확인 후 신속하게 답변드리겠습니다. 감사합니다.
+            </p>
+            <button id="close-modal-btn" type="button" class="w-full text-white bg-navy hover:bg-navy-dark focus:ring-4 focus:ring-navy/30 font-medium rounded-lg text-base px-5 py-3 transition-colors focus:outline-none">
+                확인
+            </button>
+        </div>
+    </div>
+
+    <!-- 푸터 -->
+    <footer class="bg-[#0F172A] pt-16 pb-8 border-t-4 border-teal relative overflow-hidden">
+        <i data-lucide="book-open-check"
+            class="absolute -right-12 -bottom-12 w-64 h-64 text-slate-800/50 rotate-12 pointer-events-none"></i>
+
+        <div class="max-w-7xl mx-auto px-6 relative z-10">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
+
+                <div class="lg:col-span-2">
+                    <div class="flex items-center gap-2 mb-6">
+                        <img src="images/logo_w.png" alt="한국자기이해교육원 로고" class="h-8 object-contain">
+                        <span class="text-white font-bold text-xl tracking-tight">한국자기이해교육원</span>
+                    </div>
+                    <p class="text-slate-400 text-sm leading-relaxed mb-6 max-w-sm">
+                        과학적 성향 검사를 통한 자기 정체성 확립, 전문가 양성 및 공공 교육의 표준을 제시합니다.
+                    </p>
+                </div>
+
+                <div class="col-span-1 lg:col-span-2 grid grid-cols-2 gap-8 text-sm text-slate-400">
+                    <div>
+                        <h4
+                            class="text-white font-semibold mb-4 text-xs tracking-widest uppercase border-b border-slate-700 pb-2 inline-block">
+                            NAVIGATION</h4>
+                        <ul class="space-y-2.5 font-light">
+                            <li><a href="Menu_1.html" class="hover:text-white transition-colors flex items-center gap-2"><i data-lucide="chevron-right" class="w-3.5 h-3.5 text-teal-400"></i>기관소개</a></li>
+                            <li><a href="Menu_2.html" class="hover:text-white transition-colors flex items-center gap-2"><i data-lucide="chevron-right" class="w-3.5 h-3.5 text-teal-400"></i>비즈니스</a></li>
+                            
+                            
+                        </ul>
+                    </div>
+                    <div>
+                        <h4
+                            class="text-white font-semibold mb-4 text-xs tracking-widest uppercase border-b border-slate-700 pb-2 inline-block">
+                            SERVICES</h4>
+                        <ul class="space-y-2.5 font-light">
+                            <li><a href="Menu_2_1.html" class="hover:text-white transition-colors flex items-center gap-2"><i data-lucide="chevron-right" class="w-3.5 h-3.5 text-teal-400"></i>성향분석 및 교육</a></li>
+                            <li><a href="Menu_2_2.html" class="hover:text-white transition-colors flex items-center gap-2"><i data-lucide="chevron-right" class="w-3.5 h-3.5 text-teal-400"></i>자격증 과정</a></li>
+                            <li><a href="Menu_2_3.html" class="hover:text-white transition-colors flex items-center gap-2"><i data-lucide="chevron-right" class="w-3.5 h-3.5 text-teal-400"></i>기업 컨설팅</a></li>
+                            <li><button class="modal-trigger text-left hover:text-white transition-colors flex items-center gap-2 cursor-pointer" data-target="modal-contact"><i data-lucide="chevron-right" class="w-3.5 h-3.5 text-teal-400"></i>온라인 문의</button></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div
+                class="border-t border-slate-800 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-slate-500">
+                <p>© 2026 한국자기이해교육원 KSUI. All rights reserved.</p>
+                <div class="flex gap-6">
+                    <a href="#" class="hover:text-white transition-colors">이용약관</a>
+                    <a href="#" class="hover:text-white transition-colors font-semibold">개인정보처리방침</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 문의하기 팝업 모달 -->
+    <div id="modal-contact"
+        class="modal-overlay fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4"
+        style="opacity: 0; visibility: hidden; transition: opacity 0.3s ease, visibility 0.3s ease;">
+        <div class="modal-card bg-white rounded-2xl max-w-lg w-full max-h-[90vh] overflow-y-auto shadow-2xl p-8 relative">
+            <button
+                class="modal-close absolute right-4 top-4 w-10 h-10 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-500 hover:text-navy transition font-bold text-xl">
+                &times;
+            </button>
+            <div class="mb-8">
+                <h3 class="text-2xl font-bold text-navy mb-2">문의 접수</h3>
+                <p class="text-slate-500 text-sm break-keep">기관명, 이름, 이메일, 상담 의뢰 내용을 작성해 주세요.</p>
+            </div>
+            <form class="space-y-4 text-left"
+                onsubmit="event.preventDefault(); this.closest('.modal-overlay').classList.remove('show'); document.body.style.overflow = ''; alert('문의가 성공적으로 접수되었습니다.');">
+                <div>
+                    <label class="block text-sm font-medium text-slate-700 mb-1">기관명</label>
+                    <input type="text" required
+                        class="w-full border border-slate-200 rounded-lg p-3 focus:outline-none focus:border-teal focus:ring-2 focus:ring-teal/20 transition text-sm">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-slate-700 mb-1">이름</label>
+                    <input type="text" required
+                        class="w-full border border-slate-200 rounded-lg p-3 focus:outline-none focus:border-teal focus:ring-2 focus:ring-teal/20 transition text-sm">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-slate-700 mb-1">이메일</label>
+                    <input type="email" required
+                        class="w-full border border-slate-200 rounded-lg p-3 focus:outline-none focus:border-teal focus:ring-2 focus:ring-teal/20 transition text-sm">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-slate-700 mb-1">상담 의뢰 내용</label>
+                    <textarea required rows="4"
+                        class="w-full border border-slate-200 rounded-lg p-3 focus:outline-none focus:border-teal focus:ring-2 focus:ring-teal/20 transition text-sm resize-none"></textarea>
+                </div>
+                <button type="submit"
+                    class="w-full bg-navy text-white px-8 py-3 rounded-lg font-semibold hover:bg-navy-dark transition shadow-sm mt-4">
+                    제출하기
+                </button>
+            </form>
+        </div>
+    </div>
+
+</body>
+
+</html>
