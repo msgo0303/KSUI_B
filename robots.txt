@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /Hero_intro
+Disallow: /Hero_main
+Disallow: /Menu_2_1_sub
+
+Sitemap: https://www.ksui-edu.co.kr/sitemap.xml
