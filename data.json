@@ -26,7 +26,7 @@
     "contactBtn": "문의하기"
   },
   "hero": {
-    "bgImg": "images/hero_0.png",
+    "bgImg": "images/hero_0.jpg",
     "badge": "PUBLIC EDUCATION HUB",
     "title": "한국자기이해교육원",
     "subtitle": "과학적 성향 검사를 통한 자기 정체성 확립,<br class=\"hidden md:block\">전문가 양성 및 공공 교육의 표준을 제시합니다.",
@@ -123,7 +123,7 @@
       {
         "id": "tab2",
         "tabTitle": "민간 자격증 및 강사 과정",
-        "img": "images/hero_5.png",
+        "img": "images/hero_5.jpg",
         "imgAlt": "Certification",
         "badge": "B2C → B2B",
         "badgeIcon": "award",
